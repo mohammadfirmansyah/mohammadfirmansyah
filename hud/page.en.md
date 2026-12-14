@@ -115,7 +115,7 @@ Every number is counted from public repositories. The page scans them every day 
 {{.Log}}
 
 <details>
-<summary><b>All {{.Total}} projects</b></summary>
+<summary><b>All {{.Total}} public repositories</b></summary>
 
 {{.List}}
 

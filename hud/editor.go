@@ -78,7 +78,7 @@ func (a *account) editor(lang string, phone bool) []byte {
 	got, all := a.unlocked()
 	mode := say("MAXIMUM MODE", "MODE MAKSIMUM")
 	title := say("Text editor, maximum mode", "Text editor, mode maksimum")
-	desc := fmt.Sprintf("%s.go: %s, level %d, %d projects, %d/%d achievements", me, strings.ToLower(a.role("en")), a.Level, len(a.Projects), got, all)
+	desc := fmt.Sprintf("%s.go: %s, level %d, %d public repositories, %d/%d achievements", me, strings.ToLower(a.role("en")), a.Level, len(a.Public), got, all)
 	if phone {
 		list := []string{
 			me + " := Expert{",
@@ -146,22 +146,30 @@ func (a *account) editor(lang string, phone bool) []byte {
 		x += w
 	}
 	p.add(`<path d="M300 68V550M12 114H1188" stroke="%s" stroke-width="1.5"/>`, line)
-	// the tree of projects
+	// the tree of repositories: its branches add up to its root
 	p.text(mono, say("EXPLORER", "PENJELAJAH"), 40, 99, 24, 1, "start", `fill="`+green+`"`)
-	tree := []struct {
+	type entry struct {
 		name   string
 		count  string
 		indent float64
-	}{
-		{say("projects", "proyek"), fmt.Sprint(len(a.Projects)), 0},
-		{"desktop", fmt.Sprint(a.Counts["desktop"]), 1}, {"web", fmt.Sprint(a.Counts["web"]), 1}, {"mobile", fmt.Sprint(a.Counts["mobile"]), 1},
-		{say("learning", "belajar"), fmt.Sprint(a.Counts["learning"]), 1},
-		{say("releases", "rilis"), fmt.Sprint(a.Released), 0},
-		{say("course labs", "lab kursus"), fmt.Sprint(a.Labs), 0},
-		{say("medals", "medali"), fmt.Sprintf("%d/%d", got, all), 0},
 	}
+	tree := []entry{{say("repositories", "repositori"), fmt.Sprint(len(a.Public)), 0}}
+	branch := func(name string, count int) {
+		if count > 0 {
+			tree = append(tree, entry{name, fmt.Sprint(count), 1})
+		}
+	}
+	branch("desktop", a.Counts["desktop"])
+	branch("web", a.Counts["web"])
+	branch("mobile", a.Counts["mobile"])
+	branch(say("more", "lainnya"), a.Counts["other"]+len(a.Forks)+a.others())
+	branch(say("course labs", "lab kursus"), len(a.Labs))
+	if a.Page {
+		branch(say("this page", "halaman ini"), 1)
+	}
+	tree = append(tree, entry{say("releases", "rilis"), fmt.Sprint(a.Released), 0}, entry{say("medals", "medali"), fmt.Sprintf("%d/%d", got, all), 0})
 	for i, t := range tree {
-		y := 156 + float64(i)*47
+		y := 156 + float64(i)*44
 		tx := 40 + t.indent*24
 		if t.indent == 0 {
 			p.add(`<path d="M%s %sh14l-7 9Z" fill="%s"/>`, n(tx), n(y-12), amber)

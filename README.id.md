@@ -12,7 +12,7 @@ Saya **Firman**, developer ahli. Saya menerbitkan aplikasi **desktop**, memimpin
 
 Semua di sini dibangun untuk abadi. Belajar. Game. Futuristik. Jadul. Satu text editor, satu mode: maksimum. Iramanya Crysis Maximum Edition. Misi yang tuntas membuka pencapaian, dan setiap pencapaian membawa pelajaran.
 
-**29 proyek publik** · 14 sudah dirilis · 23 lab kursus · di GitHub sejak 2022
+**53 repositori publik** · 29 proyek, 23 lab kursus dan halaman ini · 14 sudah dirilis · di GitHub sejak 2022
 
 <p>
 <picture><source media="(max-width: 1000px)" srcset="art/id/editor-phone.svg"><img src="art/id/editor.svg" alt="Text editor dalam mode maksimum: Firman adalah ahlinya, dengan 2 aplikasi desktop, 4 web, dan 22 mobile. Gratis, open source, dan dibuat untuk bertahan lama." width="828"></picture>
@@ -148,8 +148,8 @@ Enam: Android, iOS, web, Windows, macOS, dan Linux. **+25 XP**
 Setiap angka dihitung dari repositori publik. Halaman ini memindainya setiap hari dan menggambar ulang dirinya saat akun bergerak maju.
 
 <p>
-<picture><img src="art/id/player.svg" alt="Level 6, ahli. 3.840 dari 5.250 XP. 29 proyek, 14 dirilis, 23 lab kursus, 1 bintang." width="412"></picture>
-<picture><img src="art/id/campaign.svg" alt="Proyek baru per tahun: 2022: 2, 2023: 3, 2025: 22, 2026: 2" width="412"></picture>
+<picture><img src="art/id/player.svg" alt="Level 6, ahli. 3.840 dari 5.250 XP. 53 repositori publik, 29 proyek, 23 lab kursus, 14 dirilis, 1 bintang." width="412"></picture>
+<picture><img src="art/id/campaign.svg" alt="Repositori baru per tahun: 2022: 2, 2023: 3, 2025: 46, 2026: 2" width="412"></picture>
 </p>
 
 <p>
@@ -169,16 +169,16 @@ Setiap angka dihitung dari repositori publik. Halaman ini memindainya setiap har
 | 5&nbsp;Nov&nbsp;2025 | [Metrics Dashboard](https://github.com/mohammadfirmansyah/metrics_dashboard) | Dirilis [v1.0.0](https://github.com/mohammadfirmansyah/metrics_dashboard/releases/tag/v1.0.0), +50 XP |
 
 <details>
-<summary><b>Semua proyek (29)</b></summary>
+<summary><b>Semua repositori publik (53)</b></summary>
 
-**Desktop**
+**Desktop (2)**
 
 | Proyek | Dibuat dengan | Sejak | Rilis | Lisensi |
 | --- | --- | --- | --- | --- |
 | [FM350-GL USB Dashboard](https://github.com/mohammadfirmansyah/Fibocom-FM350-GL-USB-Dashboard-Driver-Free-Edition) | Go · Windows | 2026 | [v2026.12.7](https://github.com/mohammadfirmansyah/Fibocom-FM350-GL-USB-Dashboard-Driver-Free-Edition/releases/tag/v2026.12.7) | Apache-2.0 |
 | [Keyboard Debounce](https://github.com/mohammadfirmansyah/keyboard-debounce) | Python · Linux | 2025 |  | MIT |
 
-**Web**
+**Web (4)**
 
 | Proyek | Dibuat dengan | Sejak | Rilis | Lisensi |
 | --- | --- | --- | --- | --- |
@@ -187,7 +187,7 @@ Setiap angka dihitung dari repositori publik. Halaman ini memindainya setiap har
 | [DISMA](https://github.com/mohammadfirmansyah/Tugas-Akhir-IPSI) | CodeIgniter · Bootstrap | 2022 |  | – |
 | [Train Tickets](https://github.com/mohammadfirmansyah/Tugas-Akhir-Pemweb) | CodeIgniter | 2022 |  | – |
 
-**Mobile**
+**Mobile (22)**
 
 | Proyek | Dibuat dengan | Sejak | Rilis | Lisensi |
 | --- | --- | --- | --- | --- |
@@ -214,11 +214,43 @@ Setiap angka dihitung dari repositori publik. Halaman ini memindainya setiap har
 | [MyAppStories](https://github.com/mohammadfirmansyah/my-app-stories) | Kotlin · Android | 2023 |  | – |
 | [GitHub User Finder](https://github.com/mohammadfirmansyah/my-github-user) | Kotlin · Android | 2023 |  | – |
 
-**Lainnya**
+**Lainnya (1)**
 
 | Proyek | Dibuat dengan | Sejak | Rilis | Lisensi |
 | --- | --- | --- | --- | --- |
 | [Simple Interest](https://github.com/mohammadfirmansyah/github-final-project) | Shell | 2025 |  | Apache-2.0 |
+
+**Lab kursus (23)**
+
+| Repositori | Fork dari | Sejak |
+| --- | --- | --- |
+| [Apartment Listing](https://github.com/mohammadfirmansyah/ApartmentListing) | [sktcontentteam](https://github.com/sktcontentteam/ApartmentListing) | 2025 |
+| [Async Storage](https://github.com/mohammadfirmansyah/AsyncStorage) | [sktcontentteam](https://github.com/sktcontentteam/AsyncStorage) | 2025 |
+| [Centralized Repository Shipping Calculations](https://github.com/mohammadfirmansyah/Centralized-repository-shipping_calculations) | [ibm-developer-skills-network](https://github.com/ibm-developer-skills-network/Centralized-repository-shipping_calculations) | 2025 |
+| [Dev Tool Counter App](https://github.com/mohammadfirmansyah/DevToolCounterApp) | [sktcontentteam](https://github.com/sktcontentteam/DevToolCounterApp) | 2025 |
+| [e-Plant Shopping](https://github.com/mohammadfirmansyah/e-plantShopping) | [ibm-developer-skills-network](https://github.com/ibm-developer-skills-network/e-plantShopping) | 2025 |
+| [Event Registration App](https://github.com/mohammadfirmansyah/EventRegistrationApp) | [sktcontentteam](https://github.com/sktcontentteam/EventRegistrationApp) | 2025 |
+| [Expense Details](https://github.com/mohammadfirmansyah/ExpenseDetails) | [sktcontentteam](https://github.com/sktcontentteam/ExpenseDetails) | 2025 |
+| [Fitness App](https://github.com/mohammadfirmansyah/FitnessApp) | [sktcontentteam](https://github.com/sktcontentteam/FitnessApp) | 2025 |
+| [Food Recipe](https://github.com/mohammadfirmansyah/FoodRecipe) | [sktcontentteam](https://github.com/sktcontentteam/FoodRecipe) | 2025 |
+| [Form Validation](https://github.com/mohammadfirmansyah/FormValidation) | [sktcontentteam](https://github.com/sktcontentteam/FormValidation) | 2025 |
+| [CSS Circle](https://github.com/mohammadfirmansyah/gkpbt-css-circle) | [ibm-developer-skills-network](https://github.com/ibm-developer-skills-network/gkpbt-css-circle) | 2025 |
+| [Login Authentication](https://github.com/mohammadfirmansyah/LoginAuthentication) | [sktcontentteam](https://github.com/sktcontentteam/LoginAuthentication) | 2025 |
+| [CRUD Todo SQLite](https://github.com/mohammadfirmansyah/ltsqj-crud_todo_sqlite) | [ibm-developer-skills-network](https://github.com/ibm-developer-skills-network/ltsqj-crud_todo_sqlite) | 2025 |
+| [Introduction To Git And GitHub](https://github.com/mohammadfirmansyah/mcino-Introduction-to-Git-and-GitHub) | [ibm-developer-skills-network](https://github.com/ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub) | 2025 |
+| [News Articles](https://github.com/mohammadfirmansyah/NewsArticles) | [sktcontentteam](https://github.com/sktcontentteam/NewsArticles) | 2025 |
+| [React Native Notification App](https://github.com/mohammadfirmansyah/niwyk-react_native_notification_app) | [ibm-developer-skills-network](https://github.com/ibm-developer-skills-network/niwyk-react_native_notification_app) | 2025 |
+| [React Native Error Handling](https://github.com/mohammadfirmansyah/nmeop-react_native_error_handling) | [ibm-developer-skills-network](https://github.com/ibm-developer-skills-network/nmeop-react_native_error_handling) | 2025 |
+| [Quiz Application](https://github.com/mohammadfirmansyah/QuizApplication) | [sktcontentteam](https://github.com/sktcontentteam/QuizApplication) | 2025 |
+| [Firebase Auth, Database and Storage](https://github.com/mohammadfirmansyah/ReactApp-FireBase-Auth-DB-and-Storage) | [ibm-developer-skills-network](https://github.com/ibm-developer-skills-network/ReactApp-FireBase-Auth-DB-and-Storage) | 2025 |
+| [React Native Chat](https://github.com/mohammadfirmansyah/reactnative_chatapp) | [ibm-developer-skills-network](https://github.com/ibm-developer-skills-network/reactnative_chatapp) | 2025 |
+| [Styled Component](https://github.com/mohammadfirmansyah/StyledComponent) | [sktcontentteam](https://github.com/sktcontentteam/StyledComponent) | 2025 |
+| [Time Zone](https://github.com/mohammadfirmansyah/TimeZone) | [sktcontentteam](https://github.com/sktcontentteam/TimeZone) | 2025 |
+| [Travel Destination](https://github.com/mohammadfirmansyah/TravelDestination) | [sktcontentteam](https://github.com/sktcontentteam/TravelDestination) | 2025 |
+
+**Halaman ini (1)**
+
+[mohammadfirmansyah](https://github.com/mohammadfirmansyah/mohammadfirmansyah): mesin yang menggambarnya.
 
 </details>
 

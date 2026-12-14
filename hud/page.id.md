@@ -115,7 +115,7 @@ Setiap angka dihitung dari repositori publik. Halaman ini memindainya setiap har
 {{.Log}}
 
 <details>
-<summary><b>Semua proyek ({{.Total}})</b></summary>
+<summary><b>Semua repositori publik ({{.Total}})</b></summary>
 
 {{.List}}
 

@@ -15,6 +15,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -114,7 +115,7 @@ func (g *github) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case len(p) == 3:
 		m := s.json()
 		if s.course != "" {
-			m["parent"] = map[string]any{"name": s.Name, "owner": map[string]string{"login": s.course}}
+			m["parent"] = map[string]any{"name": s.Name, "html_url": "https://github.com/" + s.course + "/" + s.Name, "owner": map[string]string{"login": s.course}}
 		}
 		answer(m)
 		return
@@ -218,6 +219,7 @@ func (s *site) draw() string {
 	if strings.Contains(english, "Semua sistem") || strings.Contains(indonesian, "Systems online") {
 		s.t.Error("the languages are mixed")
 	}
+	addsUp(s.t, english)
 	page := english + indonesian
 	used := map[string]bool{}
 	for _, m := range regexp.MustCompile(`(?:src|srcset)="([^"]+)"`).FindAllStringSubmatch(page, -1) {
@@ -267,6 +269,40 @@ func (s *site) draw() string {
 		s.t.Errorf("%d folds are opened and %d closed", o, c)
 	}
 	return page
+}
+
+// addsUp checks that the parts of the account make up the number that GitHub
+// shows: in the first line and in the full list.
+func addsUp(t *testing.T, page string) {
+	t.Helper()
+	m := regexp.MustCompile(`\*\*(\d+) public repositor(?:y|ies)\*\* · ([^·\n]*)`).FindStringSubmatch(page)
+	if m == nil {
+		t.Error("the page does not say how many repositories there are")
+		return
+	}
+	sum := func(numbers [][]string) (n int) {
+		for _, v := range numbers {
+			k, _ := strconv.Atoi(v[1])
+			n += k
+		}
+		return n
+	}
+	total, _ := strconv.Atoi(m[1])
+	parts := sum(regexp.MustCompile(`(\d+) `).FindAllStringSubmatch(m[2], -1))
+	if strings.Contains(m[2], "this page") {
+		parts++
+	}
+	if parts != total {
+		t.Errorf("%q adds up to %d", m[0], parts)
+	}
+	listed := sum(regexp.MustCompile(`(?m)^\*\*[A-Z][a-z ]+ \((\d+)\)\*\*$`).FindAllStringSubmatch(page, -1))
+	if more := regexp.MustCompile(`(\d+) more`).FindStringSubmatch(m[2]); more != nil { // empty or kept off the page
+		k, _ := strconv.Atoi(more[1])
+		listed += k
+	}
+	if listed != total {
+		t.Errorf("the full list has %d of %d repositories", listed, total)
+	}
 }
 
 func (s *site) read(name string) string {
@@ -348,10 +384,11 @@ func lacks(t *testing.T, page string, bad ...string) {
 func TestPage(t *testing.T) {
 	s := newSite(t, small())
 	page := s.draw()
-	holds(t, page, "I am **Ada**, expert developer", "Saya **Ada**, developer ahli", "**5 public projects**", "1 course lab ·",
+	holds(t, page, "I am **Ada**, expert developer", "Saya **Ada**, developer ahli", "**9 public repositories** · 5 projects, 1 course lab, 1 fork, 1 more and this page · 2 released",
+		"**Course labs (1)**", "[Lab One](https://github.com/someone/lab-one) | [a-school]", "**Other forks (1)**", "[A Library]",
 		`href="https://github.com/someone/someone#desktop"`, `href="https://github.com/someone/someone/blob/main/README.id.md#mobile"`,
 		"Modem Dashboard: Explains modems.", "Modem Dashboard: Menjelaskan modem.", "Classroom: Ask without fear.", "Get Modem Dashboard v2026.1", "art/en/shot-modem-dashboard-tile.svg")
-	lacks(t, page, "nothing-yet", "a-library", "shot-modem-dashboard-learning") // empty, foreign, and a picture that is gone
+	lacks(t, page, "nothing-yet", "shot-modem-dashboard-learning") // empty, and a picture that is gone
 
 	// nothing has happened: nothing may change
 	if err := run(s.root, s.hub, s.now.Add(time.Hour)); err != nil {
@@ -418,7 +455,7 @@ func TestFuture(t *testing.T) {
 
 	page := s.draw()
 	holds(t, page,
-		"**7 public projects**", // three came, one went
+		"**12 public repositories** · 7 projects, 1 course lab, 1 fork, 2 more and this page", // four came, one went
 		`A game 🎮 with &#34;quotes&#34;, &lt;tags&gt; &amp; a | bar`, "shot-super-ultra-mega-long-game-name-that-never-ends-and-still-goes-on-tile.svg", `<a href="https://game.example">`,
 		"Nihongo: Built with Python. The mission files are in its repository.", "Nihongo: Dibuat dengan Python.",
 		"Get Notes v1.0.0", // the newest release of all
@@ -426,7 +463,7 @@ func TestFuture(t *testing.T) {
 		"Open Classroom: Ask without fear.",
 		"[v2.0.0](https://github.com/someone/chat_app/releases/tag/v2.0.0)",
 		"| 9&nbsp;Mar&nbsp;2027 |", "| 5&nbsp;Mar&nbsp;2027 |",
-		"New projects by year: 2022: 1, 2025: 1, 2026: 2, 2027: 3",
+		"New repositories by year: 2022: 1, 2025: 4, 2026: 3, 2027: 4",
 	)
 	lacks(t, page, "Todo", "Not for this page", "A cash register.", "secret-plan")
 }
@@ -436,7 +473,7 @@ func TestSizes(t *testing.T) {
 	g := &github{name: "", renamed: map[string]string{}}
 	g.add("first", "2026-12-16", "", "", "readme.txt")
 	s := newSite(t, g)
-	holds(t, s.draw(), "I am **someone**", "**1 public project**")
+	holds(t, s.draw(), "I am **someone**", "**1 public repository** · 1 project ·")
 	g.name = "Mohammad Firman Syah"
 	holds(t, s.draw(), "I am **Mohammad Firman Syah**")
 
@@ -451,7 +488,7 @@ func TestSizes(t *testing.T) {
 	s = newSite(t, g)
 	s.now = day("2033-12-30")
 	page := s.draw()
-	holds(t, page, "**95 public projects**", "Level ")
+	holds(t, page, "**99 public repositories** · 95 projects", "Level ")
 	if n := strings.Count(page, `<img src="art/en/app-`); n > 4*maxTiles {
 		t.Errorf("%d projects are shown at once", n)
 	}
@@ -517,7 +554,7 @@ func TestDetect(t *testing.T) {
 func TestTitle(t *testing.T) {
 	for in, want := range map[string]string{
 		"my_todo-app": "My Todo App", "whatACatch": "What A Catch", "universal-pos": "Universal POS", "myGitHubApp": "My GitHub App",
-		"USBDashboard": "USB Dashboard", "x": "X", "api.server": "API Server", "日本語": "日本語",
+		"USBDashboard": "USB Dashboard", "FireBase-DB": "Firebase DB", "x": "X", "api.server": "API Server", "日本語": "日本語",
 	} {
 		if got := title(in); got != want {
 			t.Errorf("title(%q) = %q, want %q", in, got, want)

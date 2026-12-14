@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720" role="img" aria-labelledby="t d"><title id="t">Firman, expert developer, Maximum Edition</title><desc id="d">A visor display boots up. Firman, expert developer, level 6, 11 of 12 achievements. Desktop, web, mobile and learning. The radar shows 29 projects.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720" role="img" aria-labelledby="t d"><title id="t">Firman, expert developer, Maximum Edition</title><desc id="d">A visor display boots up. Firman, expert developer, level 6, 11 of 12 achievements. Desktop, web, mobile and learning. The radar shows 53 public repositories.</desc>
 <style>
 .seg{animation:seg .35s both}@keyframes seg{from{opacity:.2}}.in{animation:in .7s both}@keyframes in{from{opacity:.45;transform:translateY(5px)}}.blink{animation:blink 1.2s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 .l{opacity:0;animation:turn 12s infinite}.first{opacity:1}.c{animation:turn 12s infinite}@keyframes turn{0%{opacity:0}3%{opacity:1}22%{opacity:1}25%{opacity:0}100%{opacity:0}}

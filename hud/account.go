@@ -61,9 +61,12 @@ var (
 // account is everything the page is made from.
 type account struct {
 	User, Name, Full string
+	Public           []repo    // every public repository: the number that GitHub shows
 	Projects         []project // own work, newest first
-	Labs, Stars      int
-	Released         int
+	Labs             []repo    // forks of course exercises, with their origin
+	Forks            []repo    // all other forks
+	Page             bool      // the repository of this page is one of them
+	Stars, Released  int
 	Counts           map[string]int // by class and by theme; "learning" also counts games
 	XP, Level        int
 	NextXP           int
@@ -76,9 +79,9 @@ type account struct {
 }
 
 type year struct {
-	Year, Count int
-	Stacks      []string
-	Text        words
+	Year, Repos, Projects int
+	Stacks                []string
+	Text                  words
 }
 
 func settings(file string) (config, error) {
@@ -127,7 +130,12 @@ func read(h hub, cfg config, now time.Time) (*account, error) {
 		return nil, err
 	}
 	for _, r := range repos {
-		if r.Private || strings.EqualFold(r.Name, cfg.User) { // the second one is this page itself
+		if r.Private {
+			continue
+		}
+		a.Public = append(a.Public, r)
+		if strings.EqualFold(r.Name, cfg.User) { // this page itself
+			a.Page = true
 			continue
 		}
 		a.Stars += r.Stars
@@ -137,7 +145,9 @@ func read(h hub, cfg config, now time.Time) (*account, error) {
 				return nil, err
 			}
 			if o := full.Parent; o != nil && (has(cfg.Courses, o.Owner.Login) || course.MatchString(o.Owner.Login+"/"+o.Name)) {
-				a.Labs++
+				a.Labs = append(a.Labs, full)
+			} else {
+				a.Forks = append(a.Forks, full)
 			}
 			continue
 		}
@@ -170,6 +180,26 @@ func read(h hub, cfg config, now time.Time) (*account, error) {
 
 // course tells a course lab from other forks by where it came from.
 var course = regexp.MustCompile(`(?i)(^|[-_/])(labs?|courses?|learn|learning|academy|bootcamp|training|skills|dicoding|coursera|edx)([-_/]|$)`)
+
+// labTitle names a lab. Some courses put a code of five letters in front.
+func (a *account) labTitle(r repo) string {
+	if t := a.cfg.Projects[r.Name].Title; t != "" {
+		return t
+	}
+	return title(labCode.ReplaceAllString(r.Name, ""))
+}
+
+var labCode = regexp.MustCompile(`^[a-z]{5}-`)
+
+// others counts what is in no list of its own: repositories that are still
+// empty or are kept off the page.
+func (a *account) others() int {
+	n := len(a.Public) - len(a.Projects) - len(a.Labs) - len(a.Forks)
+	if a.Page {
+		n--
+	}
+	return n
+}
 
 // follow keeps the settings of a project that has got a new name: GitHub
 // still answers to the old one.
@@ -398,7 +428,7 @@ func screenshot(files []file) string {
 
 var (
 	humps    = regexp.MustCompile(`([a-z0-9])([A-Z])|([A-Z])([A-Z][a-z])`)
-	acronyms = map[string]string{"pos": "POS", "api": "API", "ui": "UI", "ai": "AI", "css": "CSS", "html": "HTML", "usb": "USB", "sms": "SMS", "qr": "QR", "crud": "CRUD", "iot": "IoT", "github": "GitHub", "5g": "5G"}
+	acronyms = map[string]string{"pos": "POS", "api": "API", "ui": "UI", "ai": "AI", "css": "CSS", "html": "HTML", "usb": "USB", "sms": "SMS", "qr": "QR", "crud": "CRUD", "iot": "IoT", "sqlite": "SQLite", "db": "DB", "github": "GitHub", "5g": "5G"}
 )
 
 // title turns "my_todo-app" or "myTodoApp" into "My Todo App".
@@ -416,7 +446,7 @@ func title(name string) string {
 		r[0] = unicode.ToUpper(r[0])
 		list[i] = string(r)
 	}
-	return strings.ReplaceAll(strings.Join(list, " "), "Git Hub", "GitHub")
+	return strings.NewReplacer("Git Hub", "GitHub", "Fire Base", "Firebase").Replace(strings.Join(list, " "))
 }
 
 // What counts is work that is there for everybody to see.
@@ -452,6 +482,14 @@ func (a *account) sum() {
 	a.Counts = map[string]int{}
 	years := map[int]*year{}
 	stacks := map[int]map[string]int{}
+	for _, r := range a.Public {
+		y := r.Created.Year()
+		if years[y] == nil {
+			years[y] = &year{Year: y, Text: a.cfg.Years[fmt.Sprint(y)]}
+			stacks[y] = map[string]int{}
+		}
+		years[y].Repos++
+	}
 	for i := range a.Projects {
 		p := &a.Projects[i]
 		p.News = p.Order == 0 && (p.repo.Created.After(a.cfg.Edition) || p.Release.Published.After(a.cfg.Edition))
@@ -466,11 +504,7 @@ func (a *account) sum() {
 			}
 		}
 		y := p.repo.Created.Year()
-		if years[y] == nil {
-			years[y] = &year{Year: y, Text: a.cfg.Years[fmt.Sprint(y)]}
-			stacks[y] = map[string]int{}
-		}
-		years[y].Count++
+		years[y].Projects++
 		stacks[y][p.tool()]++
 	}
 	for y, v := range years {
@@ -478,7 +512,7 @@ func (a *account) sum() {
 		a.Years = append(a.Years, *v)
 	}
 	sort.Slice(a.Years, func(i, j int) bool { return a.Years[i].Year < a.Years[j].Year })
-	a.XP = xpProject*len(a.Projects) + xpRelease*a.Released + xpLab*a.Labs + xpStar*a.Stars
+	a.XP = xpProject*len(a.Projects) + xpRelease*a.Released + xpLab*len(a.Labs) + xpStar*a.Stars
 	for a.Level = 1; levelStart(a.Level+1) <= a.XP; a.Level++ {
 	}
 	a.NextXP, a.Rank = levelStart(a.Level+1), rank(a.Level)

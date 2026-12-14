@@ -149,6 +149,9 @@
       "about": "Comprehensive meditation and mindfulness app with user stories and Agile development"
     },
     "my-github-user": { "title": "GitHub User Finder" },
+    "reactnative_chatapp": { "title": "React Native Chat" },
+    "e-plantShopping": { "title": "e-Plant Shopping" },
+    "ReactApp-FireBase-Auth-DB-and-Storage": { "title": "Firebase Auth, Database and Storage" },
     "github-final-project": { "title": "Simple Interest" },
     "firebase_flutter": { "title": "Songs List" },
     "flutter_google_analytics_lab": { "title": "Firebase Sign-in" },

@@ -235,11 +235,11 @@ func (a *account) player(lang string) []byte {
 	stats := []struct {
 		v int
 		w words
-	}{{len(a.Projects), words{plural(len(a.Projects), "PROJECT"), "PROYEK"}}, {a.Released, words{"RELEASED", "DIRILIS"}}, {a.Labs, words{plural(a.Labs, "LAB"), "LAB"}}, {a.Stars, words{plural(a.Stars, "STAR"), "BINTANG"}}}
+	}{{len(a.Public), words{plural(len(a.Public), "REPO"), "REPO"}}, {len(a.Projects), words{plural(len(a.Projects), "PROJECT"), "PROYEK"}}, {len(a.Labs), words{plural(len(a.Labs), "LAB"), "LAB"}}, {a.Released, words{"RELEASED", "DIRILIS"}}, {a.Stars, words{plural(a.Stars, "STAR"), "BINTANG"}}}
 	for i, s := range stats {
-		x := 96 + float64(i)*136
-		p.text(bold, compact(s.v), x, 336, 50, 0, "middle", `fill="`+white+`"`)
-		p.text(mono, s.w.in(lang), x, 370, 24, 0, "middle", `fill="`+dim+`"`)
+		x := 36 + 528*(float64(i)+.5)/float64(len(stats))
+		p.text(bold, compact(s.v), x, 334, 45, 0, "middle", `fill="`+white+`"`)
+		p.text(mono, s.w.in(lang), x, 367, 21, 0, "middle", `fill="`+dim+`"`)
 	}
 	p.screen()
 	return p.bytes()
@@ -248,11 +248,11 @@ func (a *account) player(lang string) []byte {
 // campaign is the road so far: the last five years in which something new came.
 func (a *account) campaign(lang string) []byte {
 	years := a.Years[max(0, len(a.Years)-5):]
-	p := newPic(600, 420, words{"Campaign", "Kampanye"}.in(lang), words{"New projects by year", "Proyek baru per tahun"}.in(lang))
+	p := newPic(600, 420, words{"Campaign", "Kampanye"}.in(lang), words{"New repositories by year", "Repositori baru per tahun"}.in(lang))
 	p.shell(160, 220, 460)
 	p.style(cssIn + ".beat{animation:beat 2.4s steps(24) infinite}@keyframes beat{50%{opacity:.35}}")
 	p.text(mono, words{"CAMPAIGN", "KAMPANYE"}.in(lang), 48, 62, 26, 1, "start", `fill="`+green+`"`)
-	p.text(mono, words{"NEW PROJECTS", "PROYEK BARU"}.in(lang), 552, 62, 24, 0, "end", `fill="`+dim+`"`)
+	p.text(mono, words{"NEW REPOSITORIES", "REPOSITORI BARU"}.in(lang), 552, 62, 24, 0, "end", `fill="`+dim+`"`)
 	step := min(82, 296/float64(len(years)))
 	first := 92 + step/2
 	p.add(`<path d="M172 %sV%s" stroke="%s" stroke-width="4" stroke-dasharray="3 7"/>`, n(first), n(first+step*float64(len(years)-1)), cyan)
@@ -266,8 +266,11 @@ func (a *account) campaign(lang string) []byte {
 		r := min(33, step/2-1)
 		p.add(`<path class="%s" d="%s" fill="none" stroke="%s" stroke-width="2"/><path d="%s" fill="#0a2230" stroke="%s" stroke-width="3"/>`, class, hexagon(172, cy, r), colour, hexagon(172, cy, r-6), colour)
 		p.mark(172-r*.87, cy-r, r*1.74, 2*r, "year", true)
-		count, size := bold.fit(fmt.Sprint(y.Count), r*.78, 12, 0, r*1.25)
+		count, size := bold.fit(fmt.Sprint(y.Repos), r*.78, 12, 0, r*1.25)
 		p.text(bold, count, 172, cy+size*.35, size, 0, "middle", `fill="`+white+`"`)
+		if len(y.Stacks) == 0 {
+			y.Stacks = []string{words{"Forks", "Fork"}.in(lang)}
+		}
 		if s := y.Text.in(lang); s != "" {
 			s, size := semi.fit(s, 28, 20, .5, 336)
 			p.text(semi, s, 222, cy, size, .5, "start", `fill="`+white+`"`)

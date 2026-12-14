@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" role="img" aria-labelledby="t d"><title id="t">Kampanye</title><desc id="d">Proyek baru per tahun</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" role="img" aria-labelledby="t d"><title id="t">Kampanye</title><desc id="d">Repositori baru per tahun</desc>
 <style>
 .in{animation:in .7s both}@keyframes in{from{opacity:.45;transform:translateY(5px)}}.beat{animation:beat 2.4s steps(24) infinite}@keyframes beat{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -13,6 +13,7 @@
 <path id="b30" d="M55 -116L55 -584L171 -700L481 -700L597 -584L597 -116L481 0L171 0L55 -116ZM417 -116L461 -160L461 -540L417 -584L235 -584L191 -540L191 -160L235 -116L417 -116Z"/>
 <path id="b32" d="M39 -153L399 -480L399 -551L366 -584L204 -584L171 -551L171 -480L35 -480L35 -592L143 -700L427 -700L535 -592L535 -440L180 -124L180 -114L539 -114L539 0L39 0L39 -153Z"/>
 <path id="b33" d="M35 -108L35 -218L171 -218L171 -149L204 -116L384 -116L417 -149L417 -262L385 -294L185 -294L185 -410L385 -410L417 -442L417 -551L384 -584L210 -584L177 -551L177 -482L41 -482L41 -592L149 -700L445 -700L553 -592L553 -402L502 -352L553 -301L553 -108L445 0L143 0L35 -108Z"/>
+<path id="b34" d="M348 -130L10 -130L10 -267L321 -700L484 -700L484 -246L569 -246L569 -130L484 -130L484 0L348 0L348 -130ZM354 -242L354 -548L350 -548L143 -256L143 -242L354 -242Z"/>
 <path id="b35" d="M45 -108L45 -222L181 -222L181 -149L214 -116L392 -116L425 -149L425 -307L392 -340L55 -340L55 -700L547 -700L547 -584L189 -584L189 -456L452 -456L561 -347L561 -108L453 0L153 0L45 -108Z"/>
 <path id="b36" d="M55 -108L55 -592L163 -700L465 -700L573 -592L573 -492L437 -492L437 -549L402 -584L226 -584L191 -549L191 -384L250 -441L469 -441L577 -333L577 -108L469 0L163 0L55 -108ZM406 -116L441 -151L441 -290L406 -325L264 -325L191 -250L191 -151L226 -116L406 -116Z"/>
 <path id="s41" d="M264 -700L374 -700L627 0L509 0L449 -166L188 -166L128 0L10 0L264 -700ZM422 -263L319 -559L317 -559L216 -263L422 -263Z"/>
@@ -48,6 +49,7 @@
 <path id="t4f" d="M423 -42Q377 0 290 0L250 0Q163 0 116 -42Q70 -85 70 -170L70 -530Q70 -615 116 -657Q163 -700 250 -700L290 -700Q377 -700 423 -657Q470 -615 470 -530L470 -170Q470 -85 423 -42ZM360 -602Q337 -624 300 -624L240 -624Q203 -624 180 -602Q157 -580 157 -549L157 -151Q157 -120 180 -98Q203 -76 240 -76L300 -76Q337 -76 360 -98Q383 -120 383 -151L383 -549Q383 -580 360 -602Z"/>
 <path id="t50" d="M408 -310Q365 -272 281 -272L177 -272L177 0L90 0L90 -700L279 -700Q364 -700 407 -662Q451 -625 451 -544L451 -430Q451 -349 408 -310ZM346 -608Q329 -625 291 -625L177 -625L177 -347L291 -347Q329 -347 346 -364Q364 -382 364 -420L364 -553Q364 -591 346 -608Z"/>
 <path id="t52" d="M157 -290L157 0L70 0L70 -700L258 -700Q343 -700 386 -662Q430 -625 430 -544L430 -448Q430 -335 340 -307L479 0L384 0L255 -290L157 -290ZM325 -608Q308 -625 270 -625L157 -625L157 -365L270 -365Q308 -365 325 -382Q343 -400 343 -438L343 -553Q343 -591 325 -608Z"/>
+<path id="t53" d="M392 -42Q346 0 259 0L117 0L117 -76L269 -76Q306 -76 329 -98Q352 -120 352 -151L352 -255Q352 -285 336 -303Q321 -322 290 -322L260 -322Q186 -322 143 -365Q100 -409 100 -492L100 -530Q100 -615 146 -657Q193 -700 280 -700L423 -700L423 -624L270 -624Q233 -624 210 -602Q187 -580 187 -549L187 -473Q187 -442 207 -421Q227 -401 259 -401L289 -401Q360 -401 399 -360Q439 -319 439 -236L439 -170Q439 -85 392 -42Z"/>
 <path id="t54" d="M226 0L226 -624L67 -624L67 -700L472 -700L472 -624L313 -624L313 0L226 0Z"/>
 <path id="t55" d="M415 -42Q369 0 282 0L257 0Q170 0 123 -42Q77 -85 77 -170L77 -700L164 -700L164 -151Q164 -120 187 -98Q210 -76 247 -76L292 -76Q329 -76 352 -98Q375 -120 375 -151L375 -700L462 -700L462 -170Q462 -85 415 -42Z"/>
 <path id="t56" d="M56 -700L144 -700L264 -88L393 -700L479 -700L322 0L203 0L56 -700Z"/>
@@ -58,8 +60,8 @@
 <path d="M12 92V42L42 12H118M542 12H588V58M588 328V378L558 408H482M58 408H12V362" fill="none" stroke="#4fd8ff" stroke-width="3"/>
 <g fill="#7dffb8"><g transform="translate(48 62) scale(0.0260)">
 <use href="#t4b" x="0"/><use href="#t41" x="578.46"/><use href="#t4d" x="1156.92"/><use href="#t50" x="1735.38"/><use href="#t41" x="2313.85"/><use href="#t4e" x="2892.31"/><use href="#t59" x="3470.77"/><use href="#t45" x="4049.23"/></g></g>
-<g fill="#8db0c0"><g transform="translate(409.44 62) scale(0.0240)">
-<use href="#t50" x="0"/><use href="#t52" x="540"/><use href="#t4f" x="1080"/><use href="#t59" x="1620"/><use href="#t45" x="2160"/><use href="#t4b" x="2700"/><use href="#t42" x="3780"/><use href="#t41" x="4320"/><use href="#t52" x="4860"/><use href="#t55" x="5400"/></g></g>
+<g fill="#8db0c0"><g transform="translate(357.6 62) scale(0.0240)">
+<use href="#t52" x="0"/><use href="#t45" x="540"/><use href="#t50" x="1080"/><use href="#t4f" x="1620"/><use href="#t53" x="2160"/><use href="#t49" x="2700"/><use href="#t54" x="3240"/><use href="#t4f" x="3780"/><use href="#t52" x="4320"/><use href="#t49" x="4860"/><use href="#t42" x="5940"/><use href="#t41" x="6480"/><use href="#t52" x="7020"/><use href="#t55" x="7560"/></g></g>
 <path d="M172 129V351" stroke="#4fd8ff" stroke-width="4" stroke-dasharray="3 7"/>
 <g fill="#eafaff"><g transform="translate(48 141) scale(0.0340)">
 <use href="#b32" x="0"/><use href="#b30" x="574"/><use href="#b32" x="1226"/><use href="#b32" x="1800"/></g></g>
@@ -82,8 +84,8 @@
 <g fill="#eafaff"><g transform="translate(48 289) scale(0.0340)">
 <use href="#b32" x="0"/><use href="#b30" x="574"/><use href="#b32" x="1226"/><use href="#b35" x="1800"/></g></g>
 <path class="" d="M200.58 293.5L172 310L143.42 293.5L143.42 260.5L172 244L200.58 260.5Z" fill="none" stroke="#4fd8ff" stroke-width="2"/><path d="M195.38 290.5L172 304L148.62 290.5L148.62 263.5L172 250L195.38 263.5Z" fill="#0a2230" stroke="#4fd8ff" stroke-width="3"/>
-<g fill="#eafaff"><g transform="translate(157.23 286.01) scale(0.0257)">
-<use href="#b32" x="0"/><use href="#b32" x="574"/></g></g>
+<g fill="#eafaff"><g transform="translate(156.54 286.01) scale(0.0257)">
+<use href="#b34" x="0"/><use href="#b36" x="579"/></g></g>
 <g fill="#eafaff"><g transform="translate(222 277) scale(0.0280)">
 <use href="#s53" x="0"/><use href="#s45" x="646.86"/><use href="#s4d" x="1262.71"/><use href="#s55" x="2073.57"/><use href="#s41" x="2783.43"/><use href="#s4c" x="3719.14"/><use href="#s41" x="4290"/><use href="#s59" x="4944.86"/><use href="#s41" x="5582.71"/><use href="#s52" x="6237.57"/></g></g>
 <g fill="#8db0c0"><g transform="translate(222 302) scale(0.0210)">

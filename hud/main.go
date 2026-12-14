@@ -41,7 +41,8 @@ func run(root string, h hub, now time.Time) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("%d projects, %d released, level %d: %d files changed\n", len(a.Projects), a.Released, a.Level, changed)
+	fmt.Printf("%d public repositories: %d projects, %d course labs, %d other forks, %d empty or hidden, this page: %v\n%d released, level %d, %d files changed\n",
+		len(a.Public), len(a.Projects), len(a.Labs), len(a.Forks), a.others(), a.Page, a.Released, a.Level, changed)
 	return nil
 }
 

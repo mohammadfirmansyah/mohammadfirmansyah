@@ -110,6 +110,7 @@ type repo struct {
 			Login string `json:"login"`
 		} `json:"owner"`
 		Name string `json:"name"`
+		URL  string `json:"html_url"`
 	} `json:"parent"`
 
 	files []file

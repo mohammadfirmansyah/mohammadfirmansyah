@@ -56,7 +56,7 @@ func (a *account) medals() []medal {
 		}
 	}
 	for _, y := range a.Years {
-		best = max(best, y.Count)
+		best = max(best, y.Projects)
 	}
 	for _, c := range classes[:3] {
 		if a.Counts[c] > 0 {
@@ -73,7 +73,7 @@ func (a *account) medals() []medal {
 		{"bolt", words{"SPEED MODE", "MODE KECEPATAN"}, words{"new projects in one year", "proyek baru dalam setahun"}, best, [4]int{5, 10, 20, 40}, words{"Speed is discipline, repeated.", "Kecepatan adalah disiplin yang diulang."}},
 		{"rocket", words{"PUBLISHER", "PENERBIT"}, words{"projects with a release", "proyek yang sudah dirilis"}, a.Released, [4]int{1, 10, 25, 60}, words{"A mission ends when someone else can run it.", "Misi tuntas saat orang lain bisa menjalankannya."}},
 		{"blocks", words{"BUILDER", "PEMBANGUN"}, words{"public projects", "proyek publik"}, len(a.Projects), [4]int{5, 20, 50, 100}, words{"Complete the mission. Then begin the next.", "Tuntaskan misi. Lalu mulai yang berikutnya."}},
-		{"learning", words{"CADET", "KADET"}, words{"course labs", "lab kursus"}, a.Labs, [4]int{5, 20, 50, 100}, words{"Write the code yourself. That is the training.", "Tulis sendiri kodenya. Itulah latihannya."}},
+		{"learning", words{"CADET", "KADET"}, words{"course labs", "lab kursus"}, len(a.Labs), [4]int{5, 20, 50, 100}, words{"Write the code yourself. That is the training.", "Tulis sendiri kodenya. Itulah latihannya."}},
 		{"book", words{"MENTOR", "MENTOR"}, words{"apps that teach or play", "aplikasi belajar atau game"}, a.Counts["learning"], [4]int{1, 3, 10, 25}, words{"What is played is never forgotten.", "Yang dimainkan tidak akan terlupakan."}},
 		{"other", words{"POLYGLOT", "POLIGLOT"}, words{"languages and frameworks", "bahasa dan framework"}, len(tools), [4]int{2, 5, 10, 15}, words{"New language, same logic, stronger mind.", "Bahasa baru, logika sama, pikiran makin kuat."}},
 		{"open", words{"OPEN ARMORY", "GUDANG TERBUKA"}, words{"projects with an open-source licence", "proyek berlisensi open source"}, licensed, [4]int{5, 15, 30, 75}, words{"Open code grows stronger with every reader.", "Kode terbuka makin kuat dengan setiap pembaca."}},

@@ -15,11 +15,11 @@ var modes = []struct{ class, word, claim string }{
 	{"learning", "LEARNING", "EVERY MISSION TEACHES."},
 }
 
-// hero boots up the visor. The radar shows every project as a dot, so it
+// hero boots up the visor. The radar shows every repository as a dot, so it
 // fills up as the account grows.
 func (a *account) hero(phone bool) []byte {
 	got, all := a.unlocked()
-	desc := fmt.Sprintf("A visor display boots up. %s, %s, level %d, %d of %d achievements. Desktop, web, mobile and learning. The radar shows %d projects.", a.Name, strings.ToLower(a.role("en")), a.Level, got, all, len(a.Projects))
+	desc := fmt.Sprintf("A visor display boots up. %s, %s, level %d, %d of %d achievements. Desktop, web, mobile and learning. The radar shows %d public repositories.", a.Name, strings.ToLower(a.role("en")), a.Level, got, all, len(a.Public))
 	if phone {
 		return a.heroPhone(desc)
 	}
@@ -55,11 +55,11 @@ func (a *account) hero(phone bool) []byte {
 	p.mark(85, 176, 55, 260, "energy", false)
 	p.text(bold, "100", 116, 474, 34, 1, "middle", `fill="`+white+`"`)
 
-	// every project on the radar
+	// every public repository on the radar
 	p.text(mono, "RADAR", 1084, 152, 21, 1, "middle", `fill="`+dim+`"`)
 	a.radar(p, 1084, 268, 64)
-	p.text(bold, fmt.Sprint(len(a.Projects)), 1084, 396, 34, 1, "middle", `fill="`+white+`"`)
-	p.text(mono, "PROJECTS", 1084, 422, 21, 1, "middle", `fill="`+dim+`"`)
+	p.text(bold, fmt.Sprint(len(a.Public)), 1084, 396, 34, 1, "middle", `fill="`+white+`"`)
+	p.text(mono, "REPOSITORIES", 1084, 422, 20, .5, "middle", `fill="`+dim+`"`)
 
 	// who this is
 	p.text(semi, fmt.Sprintf("%s · LEVEL %d", a.role("en"), a.Level), 600, 160, 30, 7, "middle", `class="in" fill="`+ice+`"`)
@@ -146,7 +146,7 @@ func (a *account) heroPhone(desc string) []byte {
 	return p.bytes()
 }
 
-// radar draws one dot for each project. Its place comes from its name.
+// radar draws one dot for each repository. Its place comes from its name.
 func (a *account) radar(p *pic, x, y, r float64) {
 	p.def(`<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd8ff" stop-opacity=".55"/><stop offset="1" stop-color="#4fd8ff" stop-opacity="0"/></linearGradient>`)
 	p.add(`<g fill="none" stroke="%s"><circle cx="%s" cy="%s" r="%s" stroke-width="1.5" opacity=".6"/><circle cx="%[2]s" cy="%[3]s" r="%[5]s" stroke-width="1.2" opacity=".4"/><path d="M%[2]s %[6]sv%[7]sM%[8]s %[3]sh%[7]s" stroke-width="1" opacity=".35"/></g>`,
@@ -157,23 +157,30 @@ func (a *account) radar(p *pic, x, y, r float64) {
 		n(x), n(y-r-24), n(r+24), n((r+24)*math.Sin(math.Pi/3)), n((r+24)/2), n(y+r+24), ice)
 	p.mark(x-r-26, y-r-26, 2*r+52, 2*r+52, "radar", false)
 	colour := map[string]string{"desktop": amber, "web": green, "mobile": ice, "other": dim}
-	for i, q := range a.Projects {
-		if i == 80 {
+	class := map[string]string{}
+	for _, q := range a.Projects {
+		class[q.repo.Name] = q.Class
+	}
+	for i, q := range a.Public {
+		if i == 120 {
 			break
 		}
 		h := fnv.New64a()
-		h.Write([]byte(q.repo.Name))
+		h.Write([]byte(q.Name))
 		v := h.Sum64()
 		turn, far := 2*math.Pi*float64(v%997)/997, (r-7)*math.Sqrt(.03+.97*float64(v/997%991)/991)
+		c := class[q.Name]
 		size := 2.6
-		if q.Class == "desktop" || q.Class == "web" {
+		if c == "desktop" || c == "web" {
 			size = 3.8
+		} else if c == "" { // a lab, a fork, or this page
+			c, size = "other", 1.9
 		}
 		blink := ""
-		if a.Latest != nil && a.Latest.repo.Name == q.repo.Name {
+		if a.Latest != nil && a.Latest.repo.Name == q.Name {
 			blink = ` class="blink"`
 		}
-		p.add(`<circle%s cx="%s" cy="%s" r="%s" fill="%s"/>`, blink, n(x+far*math.Cos(turn)), n(y+far*math.Sin(turn)), n(size), colour[q.Class])
+		p.add(`<circle%s cx="%s" cy="%s" r="%s" fill="%s"/>`, blink, n(x+far*math.Cos(turn)), n(y+far*math.Sin(turn)), n(size), colour[c])
 	}
 }
 

@@ -16,7 +16,9 @@ This folder draws the [profile page](../README.md) and its [Indonesian edition](
 | A repository that is deleted or made private | It leaves the page |
 | A new year, tool, course lab, licence or star | Campaign, loadout, achievements, XP and level |
 
-Only public information is used. Private repositories are never read.
+Only public information is used. Private repositories are never read or counted.
+
+The total on the page is the number that GitHub shows on the Repositories tab. It is made of own projects, course labs, other forks and the repository of this page. An empty repository, or one with the topic `no-profile`, is counted but not named. The tests check that the parts always add up.
 
 ## Topics
 
@@ -73,6 +75,7 @@ Chakra Petch and Share Tech Mono, both under the SIL Open Font License 1.1. The 
 Folder ini menggambar halaman profil dan edisi Indonesianya. Setiap hari sebuah program Go membaca akun GitHub publik, menghitung isinya, lalu menggambar ulang halaman bila ada yang berubah. README tidak perlu disunting tangan.
 
 - **Proyek baru** muncul sendiri di bagian yang sesuai. Rilis, deskripsi, nama, topik, tangkapan layar, lisensi, dan bintang juga terbaca otomatis.
+- **Jumlah repositori** di halaman sama dengan angka di tab Repositories GitHub: proyek sendiri, lab kursus, fork lain, dan repositori halaman ini. Repositori privat tidak dibaca dan tidak dihitung.
 - **Topik repositori** menentukan tempatnya: `desktop-app`, `web-app`, `mobile-app`, serta tema `learning`, `game`, `futuristic`, `retro`. Topik `no-profile` menyembunyikan repositori dari halaman.
 - **`profile.json`** untuk mempercantik: judul, urutan, teks dua bahasa, dan gambar.
 - **Kalimat halaman** ada di `page.en.md` dan `page.id.md`.

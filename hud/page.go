@@ -143,8 +143,8 @@ func (p page) Cards() string {
 			continue
 		}
 		unit := []string{p.say(plural(count, "APP"), "APLIKASI")}
-		if m.class == "learning" && p.Labs > 0 {
-			unit = append(unit, fmt.Sprintf("%d %s", p.Labs, p.say(plural(p.Labs, "LAB"), "LAB")))
+		if labs := len(p.Labs); m.class == "learning" && labs > 0 {
+			unit = append(unit, fmt.Sprintf("%d %s", labs, p.say(plural(labs, "LAB"), "LAB")))
 		}
 		f := p.file("card-"+m.class, card(i, claim, count, unit...))
 		list = append(list, picture(f, fmt.Sprintf("%s: %s %d %s.", m.word, claim, count, strings.ToLower(strings.Join(unit, ", "))), p.home(p.Lang)+"#"+m.class, half, false))
@@ -280,15 +280,15 @@ func (p page) Panels(names ...string) (string, error) {
 		case "player":
 			f = p.file(name, p.player(p.Lang))
 			alt = fmt.Sprintf(p.say("Level %d, %s. %s of %s XP. ", "Level %d, %s. %s dari %s XP. "), p.Level, strings.ToLower(p.Rank.in(p.Lang)), number(p.XP, p.Lang), number(p.NextXP, p.Lang)) +
-				p.say(fmt.Sprintf("%s, %d released, %s, %s.", several(len(p.Projects), "project"), p.Released, several(p.Labs, "course lab"), several(p.Stars, "star")),
-					fmt.Sprintf("%d proyek, %d dirilis, %d lab kursus, %d bintang.", len(p.Projects), p.Released, p.Labs, p.Stars))
+				p.say(fmt.Sprintf("%d public repositories, %s, %s, %d released, %s.", len(p.Public), several(len(p.Projects), "project"), several(len(p.Labs), "course lab"), p.Released, several(p.Stars, "star")),
+					fmt.Sprintf("%d repositori publik, %d proyek, %d lab kursus, %d dirilis, %d bintang.", len(p.Public), len(p.Projects), len(p.Labs), p.Released, p.Stars))
 		case "campaign":
-			f, alt = p.file(name, p.campaign(p.Lang)), p.say("New projects by year: ", "Proyek baru per tahun: ")
+			f, alt = p.file(name, p.campaign(p.Lang)), p.say("New repositories by year: ", "Repositori baru per tahun: ")
 			for i, y := range p.Years {
 				if i > 0 {
 					alt += ", "
 				}
-				alt += fmt.Sprintf("%d: %d", y.Year, y.Count)
+				alt += fmt.Sprintf("%d: %d", y.Year, y.Repos)
 			}
 		case "loadout":
 			f, alt = p.file(name, p.loadout(p.Lang)), p.say("Projects by tool", "Proyek per alat")
@@ -424,7 +424,7 @@ func (p page) Log() string {
 	return strings.TrimSpace(b.String())
 }
 
-// List names every project, by class.
+// List names every repository, by kind.
 func (p page) List() string {
 	names := map[string]string{"desktop": "Desktop", "web": "Web", "mobile": "Mobile", "other": p.say("More", "Lainnya")}
 	var b strings.Builder
@@ -432,7 +432,7 @@ func (p page) List() string {
 		if p.Counts[class] == 0 {
 			continue
 		}
-		fmt.Fprintf(&b, "**%s**\n\n| %s | %s | %s | %s | %s |\n| --- | --- | --- | --- | --- |\n", names[class], p.say("Project", "Proyek"), p.say("Built with", "Dibuat dengan"), p.say("Since", "Sejak"), p.say("Release", "Rilis"), p.say("Licence", "Lisensi"))
+		fmt.Fprintf(&b, "**%s (%d)**\n\n| %s | %s | %s | %s | %s |\n| --- | --- | --- | --- | --- |\n", names[class], p.Counts[class], p.say("Project", "Proyek"), p.say("Built with", "Dibuat dengan"), p.say("Since", "Sejak"), p.say("Release", "Rilis"), p.say("Licence", "Lisensi"))
 		for _, q := range p.Projects {
 			if q.Class != class {
 				continue
@@ -445,11 +445,32 @@ func (p page) List() string {
 		}
 		b.WriteString("\n")
 	}
+	p.forks(&b, p.say("Course labs", "Lab kursus"), p.Labs)
+	p.forks(&b, p.say("Other forks", "Fork lain"), p.Forks)
+	if p.Page {
+		fmt.Fprintf(&b, "**%s (1)**\n\n[%s](https://github.com/%s/%s): %s\n", p.say("This page", "Halaman ini"), safe(p.User), p.User, p.User, p.say("the engine that draws it.", "mesin yang menggambarnya."))
+	}
 	return strings.TrimSpace(b.String())
 }
 
-// Total is the number of projects.
-func (p page) Total() int { return len(p.Projects) }
+// forks lists repositories that began as somebody else's, with their origin.
+func (p page) forks(b *strings.Builder, name string, list []repo) {
+	if len(list) == 0 {
+		return
+	}
+	fmt.Fprintf(b, "**%s (%d)**\n\n| %s | %s | %s |\n| --- | --- | --- |\n", name, len(list), p.say("Repository", "Repositori"), p.say("Forked from", "Fork dari"), p.say("Since", "Sejak"))
+	for _, r := range list {
+		from := "–"
+		if r.Parent != nil {
+			from = fmt.Sprintf("[%s](%s)", safe(r.Parent.Owner.Login), r.Parent.URL)
+		}
+		fmt.Fprintf(b, "| [%s](%s) | %s | %d |\n", safe(p.labTitle(r)), r.URL, from, r.Created.Year())
+	}
+	b.WriteString("\n")
+}
+
+// Total is the number of public repositories.
+func (p page) Total() int { return len(p.Public) }
 
 // Month says when the account was last looked at. It changes the page at
 // least once a month: GitHub stops a schedule that has been quiet for 60 days.
@@ -462,14 +483,28 @@ func (p page) Worth(what string) int {
 	return map[string]int{"project": xpProject, "release": xpRelease, "lab": xpLab, "star": xpStar}[what]
 }
 
-// Status is the size of the account in one line.
+// Status is the size of the account in one line. Its parts add up.
 func (p page) Status() string {
-	list := []string{"**" + p.say(several(len(p.Projects), "public project"), fmt.Sprintf("%d proyek publik", len(p.Projects))) + "**"}
+	parts := []string{p.say(several(len(p.Projects), "project"), fmt.Sprintf("%d proyek", len(p.Projects)))}
+	if n := len(p.Labs); n > 0 {
+		parts = append(parts, p.say(several(n, "course lab"), fmt.Sprintf("%d lab kursus", n)))
+	}
+	if n := len(p.Forks); n > 0 {
+		parts = append(parts, p.say(several(n, "fork"), fmt.Sprintf("%d fork", n)))
+	}
+	if n := p.others(); n > 0 {
+		parts = append(parts, fmt.Sprintf(p.say("%d more", "%d lainnya"), n))
+	}
+	if p.Page {
+		parts = append(parts, p.say("this page", "halaman ini"))
+	}
+	total := fmt.Sprintf(p.say("**%d public repositories**", "**%d repositori publik**"), len(p.Public))
+	if len(p.Public) == 1 {
+		total = p.say("**1 public repository**", "**1 repositori publik**")
+	}
+	list := []string{total, p.join(parts)}
 	if p.Released > 0 {
 		list = append(list, fmt.Sprintf(p.say("%d released", "%d sudah dirilis"), p.Released))
-	}
-	if p.Labs > 0 {
-		list = append(list, p.say(several(p.Labs, "course lab"), fmt.Sprintf("%d lab kursus", p.Labs)))
 	}
 	list = append(list, fmt.Sprintf(p.say("on GitHub since %d", "di GitHub sejak %d"), p.Years[0].Year))
 	return strings.Join(list, " · ")

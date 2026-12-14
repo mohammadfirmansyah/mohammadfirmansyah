@@ -1,0 +1,169 @@
+{
+  "user": "mohammadfirmansyah",
+  "fullName": "Mohammad Firman Syah",
+  "edition": "2026-12-15T23:59:59Z",
+  "courses": ["ibm-developer-skills-network", "sktcontentteam"],
+  "projects": {
+    "Fibocom-FM350-GL-USB-Dashboard-Driver-Free-Edition": {
+      "title": "FM350-GL USB Dashboard",
+      "class": "desktop",
+      "stack": "Go · Windows",
+      "themes": ["learning", "game", "futuristic", "retro"],
+      "order": 1,
+      "pictures": {
+        "banner": "docs/screenshots/{lang}/dashboard-dark.webp",
+        "tile": "docs/screenshots/{lang}/smart-ai.webp",
+        "learning": "docs/screenshots/{lang}/quiz.webp",
+        "game": "docs/screenshots/{lang}/achievements.webp"
+      },
+      "text": {
+        "en": "Turns a 5G USB modem into plug-and-play internet. An offline Smart AI explains modem words and commands in plain language, and you earn levels and medals on the way.",
+        "id": "Mengubah modem USB 5G jadi internet yang langsung jalan. Smart AI offline menjelaskan istilahnya dengan bahasa sehari-hari, sambil Anda meraih level dan medali."
+      },
+      "about": "Plug in your Fibocom FM350-GL 5G USB modem and get online on Windows: automatic driver setup, an always-on connection that repairs itself, signal, SIM and eSIM, SMS, data limits, and an offline Smart AI that explains every term. English and Bahasa Indonesia."
+    },
+    "keyboard-debounce": {
+      "title": "Keyboard Debounce",
+      "class": "desktop",
+      "stack": "Python · Linux",
+      "themes": ["retro"],
+      "order": 2,
+      "pictures": { "tile": "screenshot/Statistics.png" },
+      "text": {
+        "en": "Rescues keyboards that type one letter twice. Every key gets its own filter time, and the window speaks English and Indonesian.",
+        "id": "Menyelamatkan keyboard yang mengetik satu huruf dua kali. Tiap tombol punya waktu saringnya sendiri, dan jendelanya berbahasa Indonesia serta Inggris."
+      },
+      "about": "Solusi cerdas dan ringan untuk mengatasi masalah chattering pada keyboard dengan debounce per-tombol. Mendukung mode GUI dan background, konfigurasi persistens, dan antarmuka multi bahasa untuk pengalaman pengguna yang optimal."
+    },
+    "universal-pos": {
+      "title": "UniversalPOS",
+      "class": "web",
+      "stack": "Laravel · Bootstrap",
+      "order": 1,
+      "text": {
+        "en": "A cash register for small shops: products, stock, daily reports, receipts for thermal printers, and sharing through WhatsApp.",
+        "id": "Aplikasi kasir untuk toko: produk, stok, laporan harian, struk printer thermal, dan berbagi lewat WhatsApp."
+      },
+      "about": ""
+    },
+    "Tugas-Akhir-IPSI": {
+      "title": "DISMA",
+      "class": "web",
+      "stack": "CodeIgniter · Bootstrap",
+      "themes": ["learning"],
+      "order": 2,
+      "text": {
+        "en": "A classroom where shy students dare to ask: classmates see the question, but not who asked it. I was its system analyst and full-stack developer.",
+        "id": "Ruang kelas tempat siswa pemalu berani bertanya: teman sekelas melihat pertanyaannya, bukan penanyanya. Saya analis sistem sekaligus pengembang full-stack-nya."
+      },
+      "about": ""
+    },
+    "countdown_timer_web": {
+      "title": "Countdown Timer",
+      "class": "web",
+      "stack": "Flutter · Web",
+      "order": 3,
+      "text": {
+        "en": "A countdown that notifies you even from a background tab, guarded by automated tests.",
+        "id": "Hitung mundur yang tetap memberi tahu Anda dari tab latar, dijaga uji otomatis."
+      },
+      "about": "Flutter web countdown timer with browser notifications and comprehensive tests"
+    },
+    "Tugas-Akhir-Pemweb": {
+      "title": "Train Tickets",
+      "class": "web",
+      "stack": "CodeIgniter",
+      "order": 4,
+      "text": {
+        "en": "Pick a train ticket, fill in the passenger, and change or cancel the booking whenever you need to.",
+        "id": "Pilih tiket kereta, isi data penumpang, lalu ubah atau batalkan pesanannya bila perlu."
+      },
+      "about": "Website transaksi tiket kereta api"
+    },
+    "websocket_chat_app": {
+      "title": "ChatHub",
+      "class": "mobile",
+      "stack": "Flutter · Socket.IO",
+      "order": 1,
+      "text": {
+        "en": "Real-time chat with typing indicators, an online list, and a server that starts by itself.",
+        "id": "Obrolan waktu nyata dengan penanda sedang mengetik, daftar online, dan server yang menyala sendiri."
+      },
+      "about": "Modern real-time chat application with Flutter & Socket.IO featuring auto-start server, intuitive UI design, and cross-platform support"
+    },
+    "whatACatch": {
+      "title": "What A Catch",
+      "class": "mobile",
+      "stack": "React Native · Expo",
+      "themes": ["game"],
+      "order": 2,
+      "text": {
+        "en": "A reflex game. The ball jumps after every tap, and you win only when all ten taps hit.",
+        "id": "Permainan refleks. Bola melompat setiap kali diketuk, dan Anda menang hanya jika sepuluh ketukan kena semua."
+      },
+      "about": "A fun ball-catching game built with React Native and Expo. Test your reflexes by clicking the moving ball 10 times to win! Cross-platform (iOS, Android, Web)."
+    },
+    "my-ulama-compose": {
+      "title": "MyUlama",
+      "class": "mobile",
+      "stack": "Kotlin · Jetpack Compose",
+      "themes": ["learning"],
+      "order": 3,
+      "text": {
+        "en": "The lives of Islamic scholars in one app, with a search that finds them by name.",
+        "id": "Kisah hidup para ulama dalam satu aplikasi, dengan pencarian berdasarkan nama."
+      },
+      "about": ""
+    },
+    "my-app-stories": {
+      "title": "MyAppStories",
+      "class": "mobile",
+      "stack": "Kotlin · Android",
+      "order": 4,
+      "text": {
+        "en": "Share a moment with camera and map. Built with CameraX, Google Maps, Paging, Room and Hilt.",
+        "id": "Bagikan momen dengan kamera dan peta. Dibangun dengan CameraX, Google Maps, Paging, Room dan Hilt."
+      },
+      "about": ""
+    },
+    "habit_tracker": {
+      "title": "Habit Tracker",
+      "class": "mobile",
+      "stack": "Flutter",
+      "order": 5,
+      "text": {
+        "en": "Give every habit a colour and swipe it away when it is done. Your list is kept on your own device.",
+        "id": "Beri tiap kebiasaan sebuah warna, lalu geser saat selesai. Daftar Anda disimpan di perangkat sendiri."
+      },
+      "about": "Comprehensive habit tracking application with user stories and product backlog"
+    },
+    "maditationApp": {
+      "title": "Meditation App",
+      "class": "mobile",
+      "stack": "React Native · Expo",
+      "order": 6,
+      "text": {
+        "en": "A calm library of meditation exercises, with favourites and a quote for the day.",
+        "id": "Pustaka latihan meditasi yang menenangkan, dengan favorit dan kutipan harian."
+      },
+      "about": "Comprehensive meditation and mindfulness app with user stories and Agile development"
+    },
+    "my-github-user": { "title": "GitHub User Finder" },
+    "github-final-project": { "title": "Simple Interest" },
+    "firebase_flutter": { "title": "Songs List" },
+    "flutter_google_analytics_lab": { "title": "Firebase Sign-in" },
+    "myitems_crud": { "title": "Items" },
+    "metricsDashboard": { "title": "Metrics Tabs" },
+    "myTodoApp": { "title": "Todo App (React Native)" },
+    "my_todo_app": { "title": "Todo App (Flutter)" },
+    "myAudioApp": { "title": "Dual Audio (React Native)" },
+    "my_audio_app": { "title": "Dual Audio (Flutter)" },
+    "myNotifications": { "title": "Push Notifications" }
+  },
+  "years": {
+    "2022": { "en": "A CLASSROOM TO ASK", "id": "RUANG BERANI TANYA" },
+    "2023": { "en": "ANDROID UNLOCKED", "id": "ANDROID TERBUKA" },
+    "2025": { "en": "EVERY SCREEN", "id": "SEMUA LAYAR" },
+    "2026": { "en": "MAXIMUM EDITION", "id": "EDISI MAKSIMUM" }
+  }
+}

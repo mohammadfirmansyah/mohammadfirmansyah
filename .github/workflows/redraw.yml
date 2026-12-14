@@ -1,0 +1,61 @@
+name: Redraw the profile
+
+on:
+  schedule:
+    - cron: "23 1 * * *" # every morning at 08:23 in Jakarta
+  push:
+    branches: [main]
+    paths: ["hud/**", "profile.json", ".github/workflows/redraw.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write # the new page
+  actions: write # the last step
+
+concurrency:
+  group: redraw
+
+# Everything here uses git, Go and curl, which are on the machine already.
+# There is no action from elsewhere that could one day stop working.
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the repository
+        run: |
+          git init -q -b main .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git config credential.helper '!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f'
+          git pull -q --depth 1 origin main
+
+      - name: Test
+        if: github.event_name != 'schedule'
+        working-directory: hud
+        run: go vet ./... && go test ./...
+
+      - name: Draw
+        working-directory: hud
+        run: go run .
+
+      - name: Publish what has changed
+        run: |
+          git add README.md art
+          if git diff --cached --quiet; then
+            echo "Nothing has changed since the last time."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Redraw the profile"
+          git push -q origin HEAD:main
+          git show --stat --format=%s HEAD | tail -n 5
+
+      # GitHub turns a schedule off after 60 days without activity. This
+      # starts the count again.
+      - name: Stay awake
+        run: >-
+          curl -fsS -X PUT -H "Authorization: Bearer $GITHUB_TOKEN"
+          "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/redraw.yml/enable"

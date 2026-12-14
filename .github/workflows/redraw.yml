@@ -42,7 +42,7 @@ jobs:
 
       - name: Publish what has changed
         run: |
-          git add README.md art
+          git add README.md README.id.md art
           if git diff --cached --quiet; then
             echo "Nothing has changed since the last time."
             exit 0

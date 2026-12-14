@@ -206,17 +206,19 @@ func newSite(t *testing.T, g *github) *site {
 	return s
 }
 
-// draw makes the page, checks what is always true, and returns the README.
+// draw makes both pages, checks what is always true, and returns them, the
+// English one first.
 func (s *site) draw() string {
 	s.t.Helper()
 	if err := run(s.root, s.hub, s.now); err != nil {
 		s.t.Fatal(err)
 	}
-	b, err := os.ReadFile(filepath.Join(s.root, "README.md"))
-	if err != nil {
-		s.t.Fatal(err)
+	english := s.read("README.md")
+	indonesian := s.read("README.id.md")
+	if strings.Contains(english, "Semua sistem") || strings.Contains(indonesian, "Systems online") {
+		s.t.Error("the languages are mixed")
 	}
-	page := string(b)
+	page := english + indonesian
 	used := map[string]bool{}
 	for _, m := range regexp.MustCompile(`(?:src|srcset)="([^"]+)"`).FindAllStringSubmatch(page, -1) {
 		used[m[1]] = true
@@ -224,7 +226,7 @@ func (s *site) draw() string {
 			s.t.Errorf("the page shows %s, which is not there", m[1])
 		}
 	}
-	err = filepath.WalkDir(filepath.Join(s.root, "art"), func(file string, d fs.DirEntry, err error) error {
+	err := filepath.WalkDir(filepath.Join(s.root, "art"), func(file string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return err
 		}
@@ -242,9 +244,11 @@ func (s *site) draw() string {
 	if err != nil {
 		s.t.Fatal(err)
 	}
-	for _, m := range regexp.MustCompile(`href="#([^"]+)"`).FindAllStringSubmatch(page, -1) {
-		if !strings.Contains(page, `id="`+m[1]+`"`) {
-			s.t.Errorf("no section %q", m[1])
+	for text, home := range map[string]string{english: "https://github.com/someone/someone", indonesian: "https://github.com/someone/someone/blob/main/README.id.md"} {
+		for _, m := range regexp.MustCompile(`href="([^"#]*)#([^"]+)"`).FindAllStringSubmatch(text, -1) {
+			if m[1] != home || !strings.Contains(text, `id="`+m[2]+`"`) {
+				s.t.Errorf("%s leads to no section", m[0])
+			}
 		}
 	}
 	for _, bad := range []string{"{{", "}}", "<no value>", "%!", "AT+"} {
@@ -255,7 +259,7 @@ func (s *site) draw() string {
 	// the page leads to GitHub, to its own parts, and to apps that are online
 	for _, m := range regexp.MustCompile(`href="([^"]*)"|\]\(([^)]*)\)`).FindAllStringSubmatch(page, -1) {
 		to := m[1] + m[2]
-		if !strings.HasPrefix(to, "https://github.com/") && !strings.HasPrefix(to, "#") && to != "hud" && to != "https://game.example" {
+		if !strings.HasPrefix(to, "https://github.com/") && to != "hud" && to != "https://game.example" {
 			s.t.Errorf("the page leads to %s", to)
 		}
 	}
@@ -263,6 +267,15 @@ func (s *site) draw() string {
 		s.t.Errorf("%d folds are opened and %d closed", o, c)
 	}
 	return page
+}
+
+func (s *site) read(name string) string {
+	s.t.Helper()
+	b, err := os.ReadFile(filepath.Join(s.root, name))
+	if err != nil {
+		s.t.Fatal(err)
+	}
+	return string(b)
 }
 
 func checkPanel(t *testing.T, name string, b []byte) {
@@ -336,10 +349,8 @@ func TestPage(t *testing.T) {
 	s := newSite(t, small())
 	page := s.draw()
 	holds(t, page, "I am **Ada**, expert developer", "Saya **Ada**, developer ahli", "**5 public projects**", "1 course lab ·",
+		`href="https://github.com/someone/someone#desktop"`, `href="https://github.com/someone/someone/blob/main/README.id.md#mobile"`,
 		"Modem Dashboard: Explains modems.", "Modem Dashboard: Menjelaskan modem.", "Classroom: Ask without fear.", "Get Modem Dashboard v2026.1", "art/en/shot-modem-dashboard-tile.svg")
-	if strings.Index(page, "Systems online.") > strings.Index(page, "Semua sistem menyala.") {
-		t.Error("English does not come first")
-	}
 	lacks(t, page, "nothing-yet", "a-library", "shot-modem-dashboard-learning") // empty, foreign, and a picture that is gone
 
 	// nothing has happened: nothing may change
@@ -363,7 +374,7 @@ func TestNothingChanges(t *testing.T) {
 		}
 	}
 	s.now = day("2027-01-20") // the stamp of a new month keeps the schedule alive
-	if page := s.draw(); page == before["README.md"] {
+	if page := s.draw(); page == before["README.md"]+before["README.id.md"] {
 		t.Error("nothing tells the new month")
 	}
 }

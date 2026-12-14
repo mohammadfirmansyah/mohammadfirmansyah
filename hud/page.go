@@ -24,42 +24,51 @@ const (
 	half = 412
 )
 
-// page is one language of the profile page. English is the main one; the
-// Indonesian page is folded up at its end.
+// page is one language of the profile page. English is the main one and is
+// what GitHub shows on the profile; the other one is a page of its own.
 type page struct {
 	*account
-	Lang       string
-	Indonesian string
-	hub        hub
-	art        map[string][]byte // the panels, by file name
+	Lang string
+	hub  hub
+	art  map[string][]byte // the panels, by file name
 }
 
-// document makes the README and all its panels.
+// document makes the README, its Indonesian edition, and all panels.
 func document(h hub, a *account) (map[string][]byte, error) {
 	art := map[string][]byte{"art/hero.svg": a.hero(false), "art/hero-phone.svg": a.hero(true)}
-	text := ""
-	for _, lang := range []string{"id", "en"} {
+	got, all := a.unlocked()
+	hero := fmt.Sprintf("%s, %s, level %d, %d of %d achievements. Maximum Edition. Desktop, web, mobile and learning.", a.Name, strings.ToLower(a.role("en")), a.Level, got, all)
+	for lang, file := range map[string]string{"en": "README.md", "id": "README.id.md"} {
 		t, err := template.ParseFS(scripts, "page."+lang+".md")
 		if err != nil {
 			return nil, err
 		}
+		p := page{a, lang, h, art}
 		var b bytes.Buffer
-		if err := t.Execute(&b, page{a, lang, text, h, art}); err != nil {
+		if err := t.Execute(&b, p); err != nil {
 			return nil, err
 		}
-		text = strings.TrimSpace(b.String())
+		art[file] = fmt.Appendf(nil, `<!-- This page draws itself. Change profile.json or hud/page.*.md, not this file: the next update would undo it. -->
+
+%s
+
+%s
+
+%s
+`, row(picture("art/hero.svg", hero, "https://github.com/"+a.User+"?tab=repositories", wide, true)),
+			p.say("**English** · [Bahasa Indonesia]("+p.home("id")+")", "[English]("+p.home("en")+") · **Bahasa Indonesia**"), strings.TrimSpace(b.String()))
 	}
-	got, all := a.unlocked()
-	hero := fmt.Sprintf("%s, %s, level %d, %d of %d achievements. Maximum Edition. Desktop, web, mobile and learning.", a.Name, strings.ToLower(a.role("en")), a.Level, got, all)
-	art["README.md"] = fmt.Appendf(nil, `<!-- This page draws itself. Change profile.json or hud/page.*.md, not this file: the next update would undo it. -->
-
-%s
-
-**English** · [Bahasa Indonesia](#bahasa-indonesia)
-
-%s
-`, row(picture("art/hero.svg", hero, "https://github.com/"+a.User+"?tab=repositories", wide, true)), text)
 	return art, nil
+}
+
+// home is the address of a page in its repository. Links to a section have to
+// lead there: on a profile, GitHub does not scroll to the sections of a README.
+func (p page) home(lang string) string {
+	u := "https://github.com/" + p.User + "/" + p.User
+	if lang == "id" {
+		u += "/blob/main/README.id.md"
+	}
+	return u
 }
 
 // picture shows a panel. A panel with a phone edition changes on small screens.
@@ -119,9 +128,6 @@ func (p page) file(name string, svg []byte) string {
 	return name
 }
 
-// anchor is the name of a section; the Indonesian page has its own.
-func (p page) anchor(class string) string { return p.say("", "id-") + class }
-
 // Cards are the four buttons at the top.
 func (p page) Cards() string {
 	claims := []words{
@@ -141,7 +147,10 @@ func (p page) Cards() string {
 			unit = append(unit, fmt.Sprintf("%d %s", p.Labs, p.say(plural(p.Labs, "LAB"), "LAB")))
 		}
 		f := p.file("card-"+m.class, card(i, claim, count, unit...))
-		list = append(list, picture(f, fmt.Sprintf("%s: %s %d %s.", m.word, claim, count, strings.ToLower(strings.Join(unit, ", "))), "#"+p.anchor(m.class), half, false))
+		list = append(list, picture(f, fmt.Sprintf("%s: %s %d %s.", m.word, claim, count, strings.ToLower(strings.Join(unit, ", "))), p.home(p.Lang)+"#"+m.class, half, false))
+	}
+	if len(list) == 0 {
+		return ""
 	}
 	return row(list...)
 }
@@ -156,7 +165,7 @@ func (p page) Band(class, word string) string {
 		count = fmt.Sprintf("%d/%d", got, all)
 	}
 	p.art[f] = band(word, class, count)
-	return fmt.Sprintf(`<h3 id="%s">%s</h3>`, p.anchor(class), picture(f, "Maximum "+strings.ToLower(word), "", wide, false))
+	return fmt.Sprintf(`<h3 id="%s">%s</h3>`, class, picture(f, "Maximum "+strings.ToLower(word), "", wide, false))
 }
 
 // Has reports whether a section has something to show.

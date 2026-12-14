@@ -1,6 +1,6 @@
 # hud
 
-This folder draws the [profile page](../README.md). Once a day a small Go program reads the public GitHub account, counts what it finds, and redraws the page and its panels when something has changed. Nobody has to edit the README by hand.
+This folder draws the [profile page](../README.md) and its [Indonesian edition](../README.id.md). Once a day a small Go program reads the public GitHub account, counts what it finds, and redraws the page and its panels when something has changed. Neither page has to be edited by hand.
 
 [Ringkasan dalam Bahasa Indonesia](#ringkasan-dalam-bahasa-indonesia)
 
@@ -70,10 +70,10 @@ Chakra Petch and Share Tech Mono, both under the SIL Open Font License 1.1. The 
 
 ## Ringkasan dalam Bahasa Indonesia
 
-Folder ini menggambar halaman profil. Setiap hari sebuah program Go membaca akun GitHub publik, menghitung isinya, lalu menggambar ulang halaman bila ada yang berubah. README tidak perlu disunting tangan.
+Folder ini menggambar halaman profil dan edisi Indonesianya. Setiap hari sebuah program Go membaca akun GitHub publik, menghitung isinya, lalu menggambar ulang halaman bila ada yang berubah. README tidak perlu disunting tangan.
 
 - **Proyek baru** muncul sendiri di bagian yang sesuai. Rilis, deskripsi, nama, topik, tangkapan layar, lisensi, dan bintang juga terbaca otomatis.
 - **Topik repositori** menentukan tempatnya: `desktop-app`, `web-app`, `mobile-app`, serta tema `learning`, `game`, `futuristic`, `retro`. Topik `no-profile` menyembunyikan repositori dari halaman.
 - **`profile.json`** untuk mempercantik: judul, urutan, teks dua bahasa, dan gambar.
 - **Kalimat halaman** ada di `page.en.md` dan `page.id.md`.
-- Jangan menyunting `README.md` di halaman depan, karena pembaruan berikutnya akan menimpanya.
+- Jangan menyunting `README.md` dan `README.id.md` di halaman depan, karena pembaruan berikutnya akan menimpanya.

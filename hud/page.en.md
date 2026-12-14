@@ -14,10 +14,10 @@ Everything here is built to last. Learning. Game. Futuristic. Retro. One text ed
 
 {{.Medals}}
 
-### Select your mode
+{{with .Cards}}### Select your mode
 
-{{.Cards}}
-
+{{.}}
+{{end}}
 {{.Mission}}
 {{if .Has "desktop"}}
 {{.Band "desktop" "DESKTOP"}}
@@ -137,14 +137,5 @@ The engine that draws this page is in the [hud](hud) folder.
 These projects are given voluntarily: free of charge, public and open source. Use them. Learn from them. Build on them. The licence of each one is in the list above. When a project serves you, mark it with a star, and others will find it.
 
 {{.Share}}
-
-### Bahasa Indonesia
-
-<details>
-<summary><b>Buka halaman ini dalam Bahasa Indonesia</b></summary>
-
-{{.Indonesian}}
-
-</details>
 
 <sub>An independent tribute to the rhythm of Crysis Maximum Edition. Every picture on this page is original and drawn by [the engine in this repository](hud), apart from the screenshots of my own apps. Not connected with Crytek, Electronic Arts or Anthropic. Lettering: Chakra Petch and Share Tech Mono, SIL Open Font License. Last scan: {{.Month}}.</sub>

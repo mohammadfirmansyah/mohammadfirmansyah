@@ -1,5 +1,5 @@
 // hud draws the profile page. It reads the GitHub account, draws every panel
-// in art/ and writes README.md. See README.md in this folder.
+// in art/ and writes README.md and README.id.md. See README.md in this folder.
 package main
 
 import (

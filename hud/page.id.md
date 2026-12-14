@@ -14,10 +14,10 @@ Semua di sini dibangun untuk abadi. Belajar. Game. Futuristik. Jadul. Satu text 
 
 {{.Medals}}
 
-### Pilih mode Anda
+{{with .Cards}}### Pilih mode Anda
 
-{{.Cards}}
-
+{{.}}
+{{end}}
 {{.Mission}}
 {{if .Has "desktop"}}
 {{.Band "desktop" "DESKTOP"}}

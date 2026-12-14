@@ -340,7 +340,7 @@ func (a *account) duo(lang string) []byte {
 	}
 	p.mark(334, 34, 232, 232, "assistant", false)
 
-	// ideas go one way, magic comes back
+	// goals go one way, results come back
 	p.add(`<path d="M247 138h80" stroke="%s" stroke-width="2.5" stroke-dasharray="4 6" opacity=".7"/><path d="M247 164h80" stroke="%s" stroke-width="2.5" stroke-dasharray="4 6" opacity=".7"/>`, cyan, green)
 	p.add(`<circle class="go" cx="256" cy="138" r="6" fill="%s"/><path class="come" d="%s" fill="%s"/>`, white, spark(256, 164, 11), white)
 	name, size := bold.fit(strings.ToUpper(a.Name), 42, 17, 1, 244)
@@ -348,7 +348,7 @@ func (a *account) duo(lang string) []byte {
 	p.text(bold, "CLAUDE AI", 450, 304, 42, 1, "middle", `fill="`+white+`"`)
 	p.text(mono, "DEVELOPER", 150, 333, 24, 0, "middle", `fill="`+cyan+`"`)
 	p.text(mono, say("DIGITAL ASSISTANT", "ASISTEN DIGITAL"), 450, 333, 24, 0, "middle", `fill="`+green+`"`)
-	for i, s := range []string{say("SETS THE GOAL", "PENENTU TUJUAN"), say("ESSENTIAL, MAGICAL", "ESENSIAL, MAGIS")} {
+	for i, s := range []string{say("DELIVERS THE GOAL", "MENGANTAR TUJUAN"), say("DELIVERS THE RESULT", "MENGANTAR HASIL")} {
 		x := 42 + float64(i)*300
 		p.add(`<path d="%s" fill="#0a1c27" stroke="%s" stroke-width="2"/>`, chamfer(x, 350, 216, 38, 12), []string{cyan, green}[i])
 		p.mark(x, 350, 216, 38, "chip", true)
@@ -359,28 +359,36 @@ func (a *account) duo(lang string) []byte {
 	return p.bytes()
 }
 
-// steps is the way from an idea to a release.
+// steps is the way from a goal to its result. The first step belongs to the
+// developer, all the others to the assistant.
 func (a *account) steps(lang string) []byte {
 	list := []struct{ word, text words }{
-		{words{"BRIEF", "ARAHAN"}, words{a.Name + " sets the goal and the rules.", a.Name + " menentukan tujuan."}},
-		{words{"BUILD", "BANGUN"}, words{"Claude AI helps write the code.", "Claude AI membantu menulis kode."}},
-		{words{"PROVE", "BUKTIKAN"}, words{"Tests first, then real use.", "Diuji, lalu dipakai nyata."}},
-		{words{"PUBLISH", "TERBITKAN"}, words{"Release, guide, updates.", "Rilis, panduan, pembaruan."}},
+		{words{"GOAL", "TUJUAN"}, words{a.Name + " delivers the goal.", a.Name + " mengantar tujuan."}},
+		{words{"RESULT", "HASIL"}, words{"Claude AI turns it into code.", "Claude AI mengubahnya menjadi kode."}},
+		{words{"TEST", "UJI COBA"}, words{"Every part proves itself.", "Setiap bagian membuktikan diri."}},
+		{words{"BUILD", "BUILD"}, words{"One build, ready to deploy.", "Satu build, siap digelar."}},
+		{words{"RELEASE", "RILIS"}, words{"Published for everyone.", "Terbit untuk semua."}},
+		{words{"MAINTENANCE", "PEMELIHARAAN"}, words{"Guarded, repaired, renewed.", "Dijaga, diperbaiki, diperbarui."}},
 	}
-	p := newPic(600, 420, words{"From idea to release", "Dari ide sampai rilis"}.in(lang), "")
+	p := newPic(600, 420, words{"From the goal to the result", "Dari tujuan sampai hasil"}.in(lang), "")
 	p.shell(120, 210, 460)
 	p.style(cssIn)
-	p.add(`<path d="M82 82V338" stroke="%s" stroke-width="4" stroke-dasharray="3 7"/>`, cyan)
+	const first, lead = 56, 61.5
+	p.add(`<path d="M78 %sV%s" stroke="%s" stroke-width="4" stroke-dasharray="3 7"/>`, n(first), n(first+5*lead), line)
 	var all []string
 	for i, s := range list {
-		y := 78 + float64(i)*88
+		y := first + float64(i)*lead
+		colour, fill := green, "#0b2b24"
+		if i == 0 {
+			colour, fill = cyan, "#0a2230"
+		}
 		p.add(`<g class="in" style="animation-delay:%ss">`, n(.1+float64(i)*.15))
-		p.add(`<path d="%s" fill="#0a2230" stroke="%s" stroke-width="3"/>`, hexagon(82, y, 35), amber)
-		p.mark(51, y-35, 62, 70, "step", true)
-		p.text(bold, fmt.Sprint(i+1), 82, y+12, 34, 0, "middle", `fill="`+white+`"`)
-		p.text(bold, s.word.in(lang), 140, y-2, 35, 2, "start", `fill="`+white+`"`)
-		t, size := medium.fit(s.text.in(lang), 26, 18, 0, 424)
-		p.text(medium, t, 140, y+30, size, 0, "start", `fill="`+ice+`"`)
+		p.add(`<path d="%s" fill="%s" stroke="%s" stroke-width="3"/>`, hexagon(78, y, 26), fill, colour)
+		p.mark(55, y-26, 46, 52, "step", true)
+		p.text(bold, fmt.Sprint(i+1), 78, y+9, 25, 0, "middle", `fill="`+white+`"`)
+		p.text(bold, s.word.in(lang), 126, y-3, 27, 2, "start", `fill="`+white+`"`)
+		t, size := medium.fit(s.text.in(lang), 23, 15, 0, 436)
+		p.text(medium, t, 126, y+21, size, 0, "start", `fill="`+ice+`"`)
 		p.add("</g>")
 		all = append(all, s.word.in(lang)+": "+s.text.in(lang))
 	}

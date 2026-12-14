@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img" aria-labelledby="t d"><title id="t">Meditation App</title><desc id="d">Pustaka latihan meditasi yang menenangkan, dengan favorit dan kutipan harian.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img" aria-labelledby="t d"><title id="t">Meditation App</title><desc id="d">Ketenangan yang dilatih: pustaka latihan meditasi dengan favorit dan kutipan harian.</desc>
 <style>
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -19,9 +19,9 @@
 <path id="b6f" d="M50 -104L50 -394L153 -498L439 -498L542 -394L542 -104L439 0L153 0L50 -104ZM375 -110L410 -145L410 -353L375 -388L217 -388L182 -353L182 -145L217 -110L375 -110Z"/>
 <path id="b70" d="M60 -498L182 -498L182 -425L255 -498L449 -498L552 -394L552 -104L449 0L256 0L192 -53L192 212L60 212L60 -498ZM385 -112L420 -147L420 -351L385 -386L272 -386L192 -305L192 -183L271 -112L385 -112Z"/>
 <path id="b74" d="M105 -102L105 -387L15 -387L15 -498L107 -498L107 -660L237 -660L237 -498L389 -498L389 -386L237 -386L237 -145L271 -112L389 -112L389 0L208 0L105 -102Z"/>
-<path id="m2c" d="M96 0L81 0L47 -34L47 -84L81 -118L135 -118L169 -84L169 0L116 127L63 127L96 0Z"/>
 <path id="m2e" d="M48 -34L48 -84L82 -118L135 -118L169 -84L169 -34L135 0L82 0L48 -34Z"/>
-<path id="m50" d="M75 -700L488 -700L585 -603L585 -371L487 -273L171 -273L171 0L75 0L75 -700ZM445 -355L490 -399L490 -574L445 -618L171 -618L171 -355L445 -355Z"/>
+<path id="m3a" d="M48 -376L48 -426L81 -459L134 -459L167 -425L167 -376L134 -343L81 -343L48 -376ZM48 -33L48 -83L81 -116L134 -116L167 -83L167 -33L134 0L81 0L48 -33Z"/>
+<path id="m4b" d="M75 -700L171 -700L171 -391L315 -391L492 -700L598 -700L397 -351L613 0L505 0L315 -307L171 -307L171 0L75 0L75 -700Z"/>
 <path id="m61" d="M55 -85L55 -208L140 -293L402 -293L402 -377L358 -420L195 -420L152 -377L152 -340L59 -340L59 -401L156 -498L397 -498L494 -401L494 0L407 0L407 -82L321 0L140 0L55 -85ZM308 -77L402 -167L402 -219L183 -219L148 -184L148 -111L183 -77L308 -77Z"/>
 <path id="m64" d="M60 -96L60 -402L156 -498L350 -498L424 -433L424 -714L517 -714L517 0L428 0L428 -86L342 0L156 0L60 -96ZM327 -81L424 -179L424 -340L337 -417L199 -417L153 -371L153 -127L199 -81L327 -81Z"/>
 <path id="m65" d="M60 -95L60 -402L156 -498L417 -498L513 -402L513 -220L153 -220L153 -124L197 -80L376 -80L420 -123L420 -157L512 -157L512 -95L418 0L155 0L60 -95ZM420 -293L420 -374L375 -418L198 -418L153 -374L153 -293L420 -293Z"/>
@@ -76,11 +76,11 @@
 <g fill="#5f8799"><g transform="translate(42.12 198) scale(0.0220)">
 <use href="#t31" x="0"/></g></g>
 <g fill="#a6ecff"><g transform="translate(82 198) scale(0.0260)">
-<use href="#m50" x="0"/><use href="#m75" x="630"/><use href="#m73" x="1205"/><use href="#m74" x="1725"/><use href="#m61" x="2123"/><use href="#m6b" x="2682"/><use href="#m61" x="3220"/><use href="#m6c" x="4032"/><use href="#m61" x="4275"/><use href="#m74" x="4834"/><use href="#m69" x="5232"/><use href="#m68" x="5485"/><use href="#m61" x="6063"/><use href="#m6e" x="6622"/><use href="#m6d" x="7451"/><use href="#m65" x="8296"/><use href="#m64" x="8864"/><use href="#m69" x="9451"/><use href="#m74" x="9704"/><use href="#m61" x="10102"/><use href="#m73" x="10661"/><use href="#m69" x="11181"/><use href="#m79" x="11687"/><use href="#m61" x="12264"/><use href="#m6e" x="12823"/><use href="#m67" x="13399"/></g></g>
+<use href="#m4b" x="0"/><use href="#m65" x="628"/><use href="#m74" x="1196"/><use href="#m65" x="1594"/><use href="#m6e" x="2162"/><use href="#m61" x="2738"/><use href="#m6e" x="3297"/><use href="#m67" x="3873"/><use href="#m61" x="4460"/><use href="#m6e" x="5019"/><use href="#m79" x="5848"/><use href="#m61" x="6425"/><use href="#m6e" x="6984"/><use href="#m67" x="7560"/><use href="#m64" x="8400"/><use href="#m69" x="8987"/><use href="#m6c" x="9240"/><use href="#m61" x="9483"/><use href="#m74" x="10042"/><use href="#m69" x="10440"/><use href="#m68" x="10693"/><use href="#m3a" x="11271"/><use href="#m70" x="11739"/><use href="#m75" x="12326"/><use href="#m73" x="12901"/><use href="#m74" x="13421"/><use href="#m61" x="13819"/><use href="#m6b" x="14378"/><use href="#m61" x="14916"/></g></g>
 <g fill="#5f8799"><g transform="translate(42.12 232) scale(0.0220)">
 <use href="#t32" x="0"/></g></g>
 <g fill="#a6ecff"><g transform="translate(82 232) scale(0.0260)">
-<use href="#m6d" x="0"/><use href="#m65" x="845"/><use href="#m6e" x="1413"/><use href="#m65" x="1989"/><use href="#m6e" x="2557"/><use href="#m61" x="3133"/><use href="#m6e" x="3692"/><use href="#m67" x="4268"/><use href="#m6b" x="4855"/><use href="#m61" x="5393"/><use href="#m6e" x="5952"/><use href="#m2c" x="6528"/><use href="#m64" x="6998"/><use href="#m65" x="7585"/><use href="#m6e" x="8153"/><use href="#m67" x="8729"/><use href="#m61" x="9316"/><use href="#m6e" x="9875"/><use href="#m66" x="10704"/><use href="#m61" x="11088"/><use href="#m76" x="11647"/><use href="#m6f" x="12138"/><use href="#m72" x="12715"/><use href="#m69" x="13108"/><use href="#m74" x="13361"/><use href="#m64" x="14012"/><use href="#m61" x="14599"/><use href="#m6e" x="15158"/></g></g>
+<use href="#m6c" x="0"/><use href="#m61" x="243"/><use href="#m74" x="802"/><use href="#m69" x="1200"/><use href="#m68" x="1453"/><use href="#m61" x="2031"/><use href="#m6e" x="2590"/><use href="#m6d" x="3419"/><use href="#m65" x="4264"/><use href="#m64" x="4832"/><use href="#m69" x="5419"/><use href="#m74" x="5672"/><use href="#m61" x="6070"/><use href="#m73" x="6629"/><use href="#m69" x="7149"/><use href="#m64" x="7655"/><use href="#m65" x="8242"/><use href="#m6e" x="8810"/><use href="#m67" x="9386"/><use href="#m61" x="9973"/><use href="#m6e" x="10532"/><use href="#m66" x="11361"/><use href="#m61" x="11745"/><use href="#m76" x="12304"/><use href="#m6f" x="12795"/><use href="#m72" x="13372"/><use href="#m69" x="13765"/><use href="#m74" x="14018"/><use href="#m64" x="14669"/><use href="#m61" x="15256"/><use href="#m6e" x="15815"/></g></g>
 <g fill="#5f8799"><g transform="translate(42.12 266) scale(0.0220)">
 <use href="#t33" x="0"/></g></g>
 <g fill="#a6ecff"><g transform="translate(82 266) scale(0.0260)">

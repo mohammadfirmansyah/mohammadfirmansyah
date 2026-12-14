@@ -50,7 +50,7 @@ func document(h hub, a *account) (map[string][]byte, error) {
 		text = strings.TrimSpace(b.String())
 	}
 	got, all := a.unlocked()
-	hero := fmt.Sprintf("%s, %s, level %d, %d of %d achievements. Maximum Edition. Desktop, web and mobile apps, and learning disguised as a game.", a.Name, strings.ToLower(a.role("en")), a.Level, got, all)
+	hero := fmt.Sprintf("%s, %s, level %d, %d of %d achievements. Maximum Edition. Desktop, web, mobile and learning.", a.Name, strings.ToLower(a.role("en")), a.Level, got, all)
 	art["README.md"] = fmt.Appendf(nil, `<!-- This page draws itself. Change profile.json or hud/page.*.md, not this file: the next update would undo it. -->
 
 %s
@@ -125,10 +125,10 @@ func (p page) anchor(class string) string { return p.say("", "id-") + class }
 // Cards are the four buttons at the top.
 func (p page) Cards() string {
 	claims := []words{
-		{"Built, tested, published", "Dibuat, diuji, terbit"},
-		{"From sketch to launch", "Dari sketsa sampai rilis"},
-		{"One code, every screen", "Satu kode, semua layar"},
-		{"Disguised as a game", "Menyamar jadi game"},
+		{"Built. Tested. Published.", "Dibangun. Diuji. Terbit."},
+		{"From goal to launch.", "Dari tujuan sampai terbit."},
+		{"One code. Every screen.", "Satu kode. Semua layar."},
+		{"Every mission teaches.", "Setiap misi mengajar."},
 	}
 	var list []string
 	for i, m := range modes {
@@ -141,7 +141,7 @@ func (p page) Cards() string {
 			unit = append(unit, fmt.Sprintf("%d %s", p.Labs, p.say(plural(p.Labs, "LAB"), "LAB")))
 		}
 		f := p.file("card-"+m.class, card(i, claim, count, unit...))
-		list = append(list, picture(f, fmt.Sprintf("%s: %s. %d %s.", m.word, claim, count, strings.ToLower(strings.Join(unit, ", "))), "#"+p.anchor(m.class), half, false))
+		list = append(list, picture(f, fmt.Sprintf("%s: %s %d %s.", m.word, claim, count, strings.ToLower(strings.Join(unit, ", "))), "#"+p.anchor(m.class), half, false))
 	}
 	return row(list...)
 }
@@ -294,9 +294,9 @@ func (p page) Panels(names ...string) (string, error) {
 			f = p.file(name, p.notes(p.Lang))
 			alt = fmt.Sprintf(p.say("A text editor from the eighties: %s, %s, Maximum Edition. Free and open source.", "Text editor tahun delapan puluhan: %s, %s, Maximum Edition. Gratis dan open source."), p.Full, strings.ToLower(p.role(p.Lang)))
 		case "duo":
-			f, alt = p.file(name, p.duo(p.Lang)), fmt.Sprintf(p.say("%s is the developer, Claude AI the digital assistant: essential and magical.", "%s adalah developernya, Claude AI asisten digitalnya: esensial dan magis."), p.Name)
+			f, alt = p.file(name, p.duo(p.Lang)), fmt.Sprintf(p.say("%s delivers the goal. Claude AI, the digital assistant, essential and magical, delivers the result.", "%s mengantar tujuan. Claude AI, asisten digital yang esensial dan magis, mengantar hasil."), p.Name)
 		case "steps":
-			f, alt = p.file(name, p.steps(p.Lang)), p.say("Four steps: brief, build, prove, publish.", "Empat langkah: arahan, bangun, buktikan, terbitkan.")
+			f, alt = p.file(name, p.steps(p.Lang)), p.say("Goal, result, test, build, release, maintenance.", "Tujuan, hasil, uji coba, build, rilis, pemeliharaan.")
 		default:
 			return "", fmt.Errorf("no panel %q", name)
 		}

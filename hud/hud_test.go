@@ -335,7 +335,7 @@ func lacks(t *testing.T, page string, bad ...string) {
 func TestPage(t *testing.T) {
 	s := newSite(t, small())
 	page := s.draw()
-	holds(t, page, "I'm **Ada**, an expert developer", "Saya **Ada**, developer ahli", "**5 public projects**", "1 course lab ·",
+	holds(t, page, "I am **Ada**, expert developer", "Saya **Ada**, developer ahli", "**5 public projects**", "1 course lab ·",
 		"Modem Dashboard: Explains modems.", "Modem Dashboard: Menjelaskan modem.", "Classroom: Ask without fear.", "Get Modem Dashboard v2026.1", "art/en/shot-modem-dashboard-tile.svg")
 	if strings.Index(page, "Systems online.") > strings.Index(page, "Semua sistem menyala.") {
 		t.Error("English does not come first")
@@ -409,7 +409,7 @@ func TestFuture(t *testing.T) {
 	holds(t, page,
 		"**7 public projects**", // three came, one went
 		`A game 🎮 with &#34;quotes&#34;, &lt;tags&gt; &amp; a | bar`, "shot-super-ultra-mega-long-game-name-that-never-ends-and-still-goes-on-tile.svg", `<a href="https://game.example">`,
-		"Nihongo: Built with Python. The details are in its repository.", "Nihongo: Dibuat dengan Python.",
+		"Nihongo: Built with Python. The mission files are in its repository.", "Nihongo: Dibuat dengan Python.",
 		"Get Notes v1.0.0", // the newest release of all
 		"Shop: The shop, now for everybody",
 		"Open Classroom: Ask without fear.",
@@ -425,9 +425,9 @@ func TestSizes(t *testing.T) {
 	g := &github{name: "", renamed: map[string]string{}}
 	g.add("first", "2026-12-16", "", "", "readme.txt")
 	s := newSite(t, g)
-	holds(t, s.draw(), "I'm **someone**", "**1 public project**")
+	holds(t, s.draw(), "I am **someone**", "**1 public project**")
 	g.name = "Mohammad Firman Syah"
-	holds(t, s.draw(), "I'm **Mohammad Firman Syah**")
+	holds(t, s.draw(), "I am **Mohammad Firman Syah**")
 
 	g = small()
 	g.name = "Maximiliana Wolfeschlegelsteinhausenbergerdorff"

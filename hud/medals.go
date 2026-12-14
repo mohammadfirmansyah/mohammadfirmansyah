@@ -69,17 +69,17 @@ func (a *account) medals() []medal {
 		years--
 	}
 	list := []medal{
-		{"screens", words{"EVERY SCREEN", "SEMUA LAYAR"}, words{"of desktop, web and mobile", "dari desktop, web, dan mobile"}, screens, [4]int{1, 2, 3, 3}, words{"Design for the thumb, the mouse and the keyboard.", "Rancang untuk jempol, tetikus, dan keyboard."}},
-		{"bolt", words{"SPEED MODE", "MODE KECEPATAN"}, words{"new projects in one year", "proyek baru dalam setahun"}, best, [4]int{5, 10, 20, 40}, words{"Speed comes from repeating the basics.", "Kecepatan datang dari dasar yang diulang."}},
-		{"rocket", words{"PUBLISHER", "PENERBIT"}, words{"projects with a release", "proyek yang sudah dirilis"}, a.Released, [4]int{1, 10, 25, 60}, words{"An app is finished when someone else can run it.", "Aplikasi selesai saat orang lain bisa memakainya."}},
-		{"blocks", words{"BUILDER", "PERAKIT"}, words{"public projects", "proyek publik"}, len(a.Projects), [4]int{5, 20, 50, 100}, words{"Small projects that get finished teach the most.", "Proyek kecil yang selesai mengajar paling banyak."}},
-		{"learning", words{"CADET", "KADET"}, words{"course labs", "lab kursus"}, a.Labs, [4]int{5, 20, 50, 100}, words{"Type it yourself. Reading is only the first step.", "Ketik sendiri. Membaca baru langkah pertama."}},
-		{"book", words{"HIDDEN TEACHER", "GURU TERSEMBUNYI"}, words{"apps that teach or play", "aplikasi belajar atau game"}, a.Counts["learning"], [4]int{1, 3, 10, 25}, words{"People remember what they play.", "Orang mengingat apa yang mereka mainkan."}},
-		{"other", words{"POLYGLOT", "POLIGLOT"}, words{"languages and frameworks", "bahasa dan framework"}, len(tools), [4]int{2, 5, 10, 15}, words{"A new language is often an old idea in new words.", "Bahasa baru sering kali ide lama berkata baru."}},
-		{"open", words{"OPEN ARMORY", "GUDANG TERBUKA"}, words{"projects with an open-source licence", "proyek berlisensi open source"}, licensed, [4]int{5, 15, 30, 75}, words{"Shared code gets read, and that makes it better.", "Kode yang dibagikan dibaca, lalu jadi lebih baik."}},
-		{"shield", words{"VETERAN", "VETERAN"}, words{"years since the first project", "tahun sejak proyek pertama"}, years, [4]int{1, 3, 5, 10}, words{"Keep old projects. They show how far you came.", "Simpan proyek lama. Ia bukti sejauh mana melangkah."}},
-		{"camera", words{"SHOWTIME", "TAMPIL"}, words{"projects with a screenshot", "proyek dengan tangkapan layar"}, pictured, [4]int{1, 5, 15, 40}, words{"One picture saves ten questions.", "Satu gambar menghemat sepuluh pertanyaan."}},
-		{"star", words{"FIRST CONTACT", "KONTAK PERTAMA"}, words{"stars", "bintang"}, a.Stars, [4]int{1, 10, 100, 1000}, words{"The first star is the hardest to earn.", "Bintang pertama paling sulit didapat."}},
+		{"screens", words{"EVERY SCREEN", "SEMUA LAYAR"}, words{"of desktop, web and mobile", "dari desktop, web, dan mobile"}, screens, [4]int{1, 2, 3, 3}, words{"Thumb, mouse, keyboard. Master all three.", "Jempol, tetikus, keyboard. Kuasai ketiganya."}},
+		{"bolt", words{"SPEED MODE", "MODE KECEPATAN"}, words{"new projects in one year", "proyek baru dalam setahun"}, best, [4]int{5, 10, 20, 40}, words{"Speed is discipline, repeated.", "Kecepatan adalah disiplin yang diulang."}},
+		{"rocket", words{"PUBLISHER", "PENERBIT"}, words{"projects with a release", "proyek yang sudah dirilis"}, a.Released, [4]int{1, 10, 25, 60}, words{"A mission ends when someone else can run it.", "Misi tuntas saat orang lain bisa menjalankannya."}},
+		{"blocks", words{"BUILDER", "PEMBANGUN"}, words{"public projects", "proyek publik"}, len(a.Projects), [4]int{5, 20, 50, 100}, words{"Complete the mission. Then begin the next.", "Tuntaskan misi. Lalu mulai yang berikutnya."}},
+		{"learning", words{"CADET", "KADET"}, words{"course labs", "lab kursus"}, a.Labs, [4]int{5, 20, 50, 100}, words{"Write the code yourself. That is the training.", "Tulis sendiri kodenya. Itulah latihannya."}},
+		{"book", words{"MENTOR", "MENTOR"}, words{"apps that teach or play", "aplikasi belajar atau game"}, a.Counts["learning"], [4]int{1, 3, 10, 25}, words{"What is played is never forgotten.", "Yang dimainkan tidak akan terlupakan."}},
+		{"other", words{"POLYGLOT", "POLIGLOT"}, words{"languages and frameworks", "bahasa dan framework"}, len(tools), [4]int{2, 5, 10, 15}, words{"New language, same logic, stronger mind.", "Bahasa baru, logika sama, pikiran makin kuat."}},
+		{"open", words{"OPEN ARMORY", "GUDANG TERBUKA"}, words{"projects with an open-source licence", "proyek berlisensi open source"}, licensed, [4]int{5, 15, 30, 75}, words{"Open code grows stronger with every reader.", "Kode terbuka makin kuat dengan setiap pembaca."}},
+		{"shield", words{"VETERAN", "VETERAN"}, words{"years since the first project", "tahun sejak proyek pertama"}, years, [4]int{1, 3, 5, 10}, words{"Time is the hardest test. Pass it.", "Waktu adalah ujian terberat. Taklukkan."}},
+		{"camera", words{"EVIDENCE", "BUKTI"}, words{"projects with a screenshot", "proyek dengan tangkapan layar"}, pictured, [4]int{1, 5, 15, 40}, words{"Show the result. Proof ends every debate.", "Tunjukkan hasilnya. Bukti mengakhiri perdebatan."}},
+		{"star", words{"FIRST CONTACT", "KONTAK PERTAMA"}, words{"stars", "bintang"}, a.Stars, [4]int{1, 10, 100, 1000}, words{"The first star is the hardest to earn.", "Bintang pertama paling sulit diraih."}},
 	}
 	gold := 0
 	for _, m := range list {
@@ -87,7 +87,7 @@ func (a *account) medals() []medal {
 			gold++
 		}
 	}
-	return append(list, medal{"crown", words{"COLLECTOR", "KOLEKTOR"}, words{"medals in gold or better", "medali emas atau lebih tinggi"}, gold, [4]int{3, 6, 9, 11}, words{"There is always one more mode to master.", "Selalu ada satu mode lagi untuk dikuasai."}})
+	return append(list, medal{"crown", words{"MASTERY", "PENGUASAAN"}, words{"medals in gold or better", "medali emas atau lebih tinggi"}, gold, [4]int{3, 6, 9, 11}, words{"One more mode always waits to be mastered.", "Selalu ada satu mode lagi untuk dikuasai."}})
 }
 
 // unlocked counts the medals that have been earned.

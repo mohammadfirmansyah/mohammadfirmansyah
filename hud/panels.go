@@ -9,17 +9,17 @@ import (
 
 // The four modes of the page.
 var modes = []struct{ class, word, claim string }{
-	{"desktop", "DESKTOP", "BUILT, TESTED, PUBLISHED."},
-	{"web", "WEB", "FROM FIRST SKETCH TO LAUNCH."},
-	{"mobile", "MOBILE", "ONE CODE, EVERY SCREEN."},
-	{"learning", "LEARNING", "DISGUISED AS A GAME."},
+	{"desktop", "DESKTOP", "BUILT. TESTED. PUBLISHED."},
+	{"web", "WEB", "FROM GOAL TO LAUNCH."},
+	{"mobile", "MOBILE", "ONE CODE. EVERY SCREEN."},
+	{"learning", "LEARNING", "EVERY MISSION TEACHES."},
 }
 
 // hero boots up the visor. The radar shows every project as a dot, so it
 // fills up as the account grows.
 func (a *account) hero(phone bool) []byte {
 	got, all := a.unlocked()
-	desc := fmt.Sprintf("A visor display boots up. %s, %s, level %d, %d of %d achievements. Desktop, web and mobile apps, and learning disguised as a game. The radar shows %d projects.", a.Name, strings.ToLower(a.role("en")), a.Level, got, all, len(a.Projects))
+	desc := fmt.Sprintf("A visor display boots up. %s, %s, level %d, %d of %d achievements. Desktop, web, mobile and learning. The radar shows %d projects.", a.Name, strings.ToLower(a.role("en")), a.Level, got, all, len(a.Projects))
 	if phone {
 		return a.heroPhone(desc)
 	}

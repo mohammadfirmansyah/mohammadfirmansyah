@@ -114,15 +114,15 @@ func (a *account) editor(lang string, phone bool) []byte {
 		return p.bytes()
 	}
 	list := []string{
-		say("// Systems online. Mode: maximum.", "// Sistem menyala. Mode: maksimum."),
+		say("// Systems online. Maximum mode engaged.", "// Sistem menyala. Mode maksimum aktif."),
 		me + " := Expert{",
 		fmt.Sprintf("%-27s// %s", fmt.Sprintf("    Desktop: Publish(%d),", a.Counts["desktop"]), a.platforms(lang)),
-		fmt.Sprintf("%-27s// %s", fmt.Sprintf("    Web:     Launch(%d),", a.Counts["web"]), say("idea to launch, with Claude AI", "sampai terbit, dengan Claude AI")),
-		fmt.Sprintf("%-27s// %s", fmt.Sprintf("    Mobile:  Build(%d),", a.Counts["mobile"]), say("code written with Claude AI", "ditulis bersama Claude AI")),
-		fmt.Sprintf("%-27s// %s", "    Magic:   ClaudeAI,", say("my essential digital assistant", "asisten digital yang esensial")),
+		fmt.Sprintf("%-27s// %s", fmt.Sprintf("    Web:     Launch(%d),", a.Counts["web"]), say("from goal to publication", "dari tujuan sampai terbit")),
+		fmt.Sprintf("%-27s// %s", fmt.Sprintf("    Mobile:  Build(%d),", a.Counts["mobile"]), say("one code, every screen", "satu kode, semua layar")),
+		fmt.Sprintf("%-27s// %s", "    Magic:   ClaudeAI,", say("carries the goal to the result", "mengantar tujuan jadi hasil")),
 		`    Themes:  {"learning", "game", "futuristic", "retro"},`,
 		`    Edition: "Maximum",`,
-		fmt.Sprintf("%-27s// %s", "    Price:   Free,", say("open source, shared by choice", "open source, sukarela")),
+		fmt.Sprintf("%-27s// %s", "    Price:   Free,", say("open source, given voluntarily", "open source, sukarela")),
 		"    Built:   ToLast,",
 		"}",
 		me + ".Share(Everyone)",

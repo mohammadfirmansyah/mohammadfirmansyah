@@ -231,9 +231,9 @@ func (a *account) describe(r repo, allFiles bool) project {
 		p.Text = words{EN: about}
 	}
 	if p.Text.EN == "" {
-		p.Text = words{"A public project. The details are in its repository.", "Proyek publik. Rinciannya ada di repositorinya."}
+		p.Text = words{"A public project. The mission files are in its repository.", "Proyek publik. Berkas misinya ada di repositorinya."}
 		if p.Stack != "" {
-			p.Text = words{"Built with " + p.Stack + ". The details are in its repository.", "Dibuat dengan " + p.Stack + ". Rinciannya ada di repositorinya."}
+			p.Text = words{"Built with " + p.Stack + ". The mission files are in its repository.", "Dibuat dengan " + p.Stack + ". Berkas misinya ada di repositorinya."}
 		}
 	}
 	pictures := map[string]string{}

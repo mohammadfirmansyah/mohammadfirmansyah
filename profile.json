@@ -17,8 +17,8 @@
         "game": "docs/screenshots/{lang}/achievements.webp"
       },
       "text": {
-        "en": "Turns a 5G USB modem into plug-and-play internet. An offline Smart AI explains modem words and commands in plain language, and you earn levels and medals on the way.",
-        "id": "Mengubah modem USB 5G jadi internet yang langsung jalan. Smart AI offline menjelaskan istilahnya dengan bahasa sehari-hari, sambil Anda meraih level dan medali."
+        "en": "Turns a 5G USB modem into plug-and-play internet. An offline Smart AI explains every command in plain language, and each mission earns levels and medals.",
+        "id": "Mengubah modem USB 5G menjadi internet yang langsung jalan. Smart AI offline menjelaskan setiap perintah dengan bahasa jernih, dan tiap misi meraih level serta medali."
       },
       "about": "Plug in your Fibocom FM350-GL 5G USB modem and get online on Windows: automatic driver setup, an always-on connection that repairs itself, signal, SIM and eSIM, SMS, data limits, and an offline Smart AI that explains every term. English and Bahasa Indonesia."
     },
@@ -30,8 +30,8 @@
       "order": 2,
       "pictures": { "tile": "screenshot/Statistics.png" },
       "text": {
-        "en": "Rescues keyboards that type one letter twice. Every key gets its own filter time, and the window speaks English and Indonesian.",
-        "id": "Menyelamatkan keyboard yang mengetik satu huruf dua kali. Tiap tombol punya waktu saringnya sendiri, dan jendelanya berbahasa Indonesia serta Inggris."
+        "en": "Rescues keyboards that strike twice. Every key receives its own filter time, and the window speaks English and Indonesian.",
+        "id": "Menyelamatkan keyboard yang mengetik satu huruf dua kali. Tiap tombol menerima waktu saringnya sendiri, dan jendelanya berbahasa Indonesia serta Inggris."
       },
       "about": "Solusi cerdas dan ringan untuk mengatasi masalah chattering pada keyboard dengan debounce per-tombol. Mendukung mode GUI dan background, konfigurasi persistens, dan antarmuka multi bahasa untuk pengalaman pengguna yang optimal."
     },
@@ -41,8 +41,8 @@
       "stack": "Laravel · Bootstrap",
       "order": 1,
       "text": {
-        "en": "A cash register for small shops: products, stock, daily reports, receipts for thermal printers, and sharing through WhatsApp.",
-        "id": "Aplikasi kasir untuk toko: produk, stok, laporan harian, struk printer thermal, dan berbagi lewat WhatsApp."
+        "en": "Command a shop from one screen: products, stock, daily reports, thermal receipts, and sharing through WhatsApp.",
+        "id": "Kendalikan toko dari satu layar: produk, stok, laporan harian, struk thermal, dan berbagi lewat WhatsApp."
       },
       "about": ""
     },
@@ -53,8 +53,8 @@
       "themes": ["learning"],
       "order": 2,
       "text": {
-        "en": "A classroom where shy students dare to ask: classmates see the question, but not who asked it. I was its system analyst and full-stack developer.",
-        "id": "Ruang kelas tempat siswa pemalu berani bertanya: teman sekelas melihat pertanyaannya, bukan penanyanya. Saya analis sistem sekaligus pengembang full-stack-nya."
+        "en": "A classroom where silence ends: classmates see the question, never the name behind it. I was its system analyst and full-stack developer.",
+        "id": "Ruang kelas tempat kebisuan berakhir: teman sekelas melihat pertanyaannya, bukan penanyanya. Saya analis sistem sekaligus pengembang full-stack-nya."
       },
       "about": ""
     },
@@ -64,8 +64,8 @@
       "stack": "Flutter · Web",
       "order": 3,
       "text": {
-        "en": "A countdown that notifies you even from a background tab, guarded by automated tests.",
-        "id": "Hitung mundur yang tetap memberi tahu Anda dari tab latar, dijaga uji otomatis."
+        "en": "Time under control. The countdown reports its end even from a background tab, guarded by automated tests.",
+        "id": "Waktu dalam kendali. Hitung mundurnya melapor saat selesai, bahkan dari tab latar, dijaga uji otomatis."
       },
       "about": "Flutter web countdown timer with browser notifications and comprehensive tests"
     },
@@ -75,8 +75,8 @@
       "stack": "CodeIgniter",
       "order": 4,
       "text": {
-        "en": "Pick a train ticket, fill in the passenger, and change or cancel the booking whenever you need to.",
-        "id": "Pilih tiket kereta, isi data penumpang, lalu ubah atau batalkan pesanannya bila perlu."
+        "en": "Choose a train ticket, enter the passenger, then change or cancel the booking at any time.",
+        "id": "Pilih tiket kereta, isi data penumpang, lalu ubah atau batalkan pesanannya kapan saja."
       },
       "about": "Website transaksi tiket kereta api"
     },
@@ -86,8 +86,8 @@
       "stack": "Flutter · Socket.IO",
       "order": 1,
       "text": {
-        "en": "Real-time chat with typing indicators, an online list, and a server that starts by itself.",
-        "id": "Obrolan waktu nyata dengan penanda sedang mengetik, daftar online, dan server yang menyala sendiri."
+        "en": "Real-time communication: typing indicators, live presence, and a server that starts by itself.",
+        "id": "Komunikasi waktu nyata: penanda sedang mengetik, kehadiran langsung, dan server yang menyala sendiri."
       },
       "about": "Modern real-time chat application with Flutter & Socket.IO featuring auto-start server, intuitive UI design, and cross-platform support"
     },
@@ -98,8 +98,8 @@
       "themes": ["game"],
       "order": 2,
       "text": {
-        "en": "A reflex game. The ball jumps after every tap, and you win only when all ten taps hit.",
-        "id": "Permainan refleks. Bola melompat setiap kali diketuk, dan Anda menang hanya jika sepuluh ketukan kena semua."
+        "en": "A trial of reflexes. The target jumps after every tap. Ten hits out of ten, or the mission fails.",
+        "id": "Ujian refleks. Sasaran melompat setelah setiap ketukan. Sepuluh dari sepuluh, atau misi gagal."
       },
       "about": "A fun ball-catching game built with React Native and Expo. Test your reflexes by clicking the moving ball 10 times to win! Cross-platform (iOS, Android, Web)."
     },
@@ -110,8 +110,8 @@
       "themes": ["learning"],
       "order": 3,
       "text": {
-        "en": "The lives of Islamic scholars in one app, with a search that finds them by name.",
-        "id": "Kisah hidup para ulama dalam satu aplikasi, dengan pencarian berdasarkan nama."
+        "en": "The lives of Islamic scholars, preserved in one app and found by name.",
+        "id": "Kisah hidup para ulama, terjaga dalam satu aplikasi dan dapat dicari lewat nama."
       },
       "about": ""
     },
@@ -121,8 +121,8 @@
       "stack": "Kotlin · Android",
       "order": 4,
       "text": {
-        "en": "Share a moment with camera and map. Built with CameraX, Google Maps, Paging, Room and Hilt.",
-        "id": "Bagikan momen dengan kamera dan peta. Dibangun dengan CameraX, Google Maps, Paging, Room dan Hilt."
+        "en": "Capture the moment with camera and map. Powered by CameraX, Google Maps, Paging, Room and Hilt.",
+        "id": "Tangkap momen dengan kamera dan peta. Ditenagai CameraX, Google Maps, Paging, Room, dan Hilt."
       },
       "about": ""
     },
@@ -132,8 +132,8 @@
       "stack": "Flutter",
       "order": 5,
       "text": {
-        "en": "Give every habit a colour and swipe it away when it is done. Your list is kept on your own device.",
-        "id": "Beri tiap kebiasaan sebuah warna, lalu geser saat selesai. Daftar Anda disimpan di perangkat sendiri."
+        "en": "Discipline made visible. Give every habit a colour and swipe it complete. The list stays on your own device.",
+        "id": "Disiplin yang terlihat. Beri tiap kebiasaan sebuah warna dan geser saat tuntas. Daftarnya tinggal di perangkat Anda."
       },
       "about": "Comprehensive habit tracking application with user stories and product backlog"
     },
@@ -143,8 +143,8 @@
       "stack": "React Native · Expo",
       "order": 6,
       "text": {
-        "en": "A calm library of meditation exercises, with favourites and a quote for the day.",
-        "id": "Pustaka latihan meditasi yang menenangkan, dengan favorit dan kutipan harian."
+        "en": "Inner calm, trained daily: a library of meditation exercises with favourites and a quote for the day.",
+        "id": "Ketenangan yang dilatih: pustaka latihan meditasi dengan favorit dan kutipan harian."
       },
       "about": "Comprehensive meditation and mindfulness app with user stories and Agile development"
     },
@@ -161,7 +161,7 @@
     "myNotifications": { "title": "Push Notifications" }
   },
   "years": {
-    "2022": { "en": "A CLASSROOM TO ASK", "id": "RUANG BERANI TANYA" },
+    "2022": { "en": "FIRST MISSION", "id": "MISI PERTAMA" },
     "2023": { "en": "ANDROID UNLOCKED", "id": "ANDROID TERBUKA" },
     "2025": { "en": "EVERY SCREEN", "id": "SEMUA LAYAR" },
     "2026": { "en": "MAXIMUM EDITION", "id": "EDISI MAKSIMUM" }

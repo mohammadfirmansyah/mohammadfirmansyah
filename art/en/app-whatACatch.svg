@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img" aria-labelledby="t d"><title id="t">What A Catch</title><desc id="d">A reflex game. The ball jumps after every tap, and you win only when all ten taps hit.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img" aria-labelledby="t d"><title id="t">What A Catch</title><desc id="d">A trial of reflexes. The target jumps after every tap. Ten hits out of ten, or the mission fails.</desc>
 <style>
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -21,8 +21,6 @@
 <path id="m41" d="M266 -700L362 -700L614 0L515 0L453 -178L176 -178L114 0L15 0L266 -700ZM428 -259L315 -586L313 -586L202 -259L428 -259Z"/>
 <path id="m54" d="M236 -617L25 -617L25 -700L543 -700L543 -617L332 -617L332 0L236 0L236 -617Z"/>
 <path id="m61" d="M55 -85L55 -208L140 -293L402 -293L402 -377L358 -420L195 -420L152 -377L152 -340L59 -340L59 -401L156 -498L397 -498L494 -401L494 0L407 0L407 -82L321 0L140 0L55 -85ZM308 -77L402 -167L402 -219L183 -219L148 -184L148 -111L183 -77L308 -77Z"/>
-<path id="m62" d="M70 -97L70 -714L163 -714L163 -410L252 -498L430 -498L525 -402L525 -96L430 0L167 0L70 -97ZM386 -81L432 -127L432 -371L386 -417L272 -417L163 -308L163 -127L209 -81L386 -81Z"/>
-<path id="m64" d="M60 -96L60 -402L156 -498L350 -498L424 -433L424 -714L517 -714L517 0L428 0L428 -86L342 0L156 0L60 -96ZM327 -81L424 -179L424 -340L337 -417L199 -417L153 -371L153 -127L199 -81L327 -81Z"/>
 <path id="m65" d="M60 -95L60 -402L156 -498L417 -498L513 -402L513 -220L153 -220L153 -124L197 -80L376 -80L420 -123L420 -157L512 -157L512 -95L418 0L155 0L60 -95ZM420 -293L420 -374L375 -418L198 -418L153 -374L153 -293L420 -293Z"/>
 <path id="m66" d="M115 -418L25 -418L25 -498L115 -498L115 -605L207 -697L364 -697L364 -618L247 -618L208 -579L208 -498L364 -498L364 -418L208 -418L208 0L115 0L115 -418Z"/>
 <path id="m67" d="M517 -498L517 123L421 219L166 219L83 137L83 74L177 74L177 108L206 138L379 138L424 94L424 -77L340 0L156 0L60 -96L60 -402L156 -498L347 -498L429 -417L429 -498L517 -498ZM424 -326L331 -417L199 -417L153 -371L153 -127L199 -81L328 -81L424 -174L424 -326Z"/>
@@ -39,7 +37,6 @@
 <path id="m74" d="M115 -95L115 -418L25 -418L25 -498L117 -498L117 -660L208 -660L208 -498L363 -498L363 -417L208 -417L208 -125L253 -81L363 -81L363 0L211 0L115 -95Z"/>
 <path id="m75" d="M65 -96L65 -498L158 -498L158 -125L203 -81L296 -81L412 -197L412 -498L505 -498L505 0L416 0L416 -99L317 0L161 0L65 -96Z"/>
 <path id="m76" d="M10 -498L106 -498L244 -100L248 -100L385 -498L481 -498L296 0L196 0L10 -498Z"/>
-<path id="m77" d="M30 -498L125 -498L201 -117L204 -117L314 -498L402 -498L503 -117L506 -117L589 -498L684 -498L557 0L463 0L359 -386L356 -386L243 0L148 0L30 -498Z"/>
 <path id="m78" d="M381 0L251 -181L120 0L15 0L199 -253L20 -498L125 -498L251 -323L376 -498L481 -498L303 -251L486 0L381 0Z"/>
 <path id="m79" d="M507 -498L507 123L410 219L162 219L80 137L80 74L173 74L173 109L203 138L369 138L414 94L414 -95L318 0L162 0L65 -97L65 -498L158 -498L158 -126L203 -81L299 -81L414 -198L414 -498L507 -498Z"/>
 <path id="t2b" d="M230 -118L230 -275L79 -275L79 -350L230 -350L230 -508L310 -508L310 -350L460 -350L460 -275L310 -275L310 -118L230 -118Z"/>
@@ -81,15 +78,15 @@
 <g fill="#5f8799"><g transform="translate(42.12 198) scale(0.0220)">
 <use href="#t31" x="0"/></g></g>
 <g fill="#a6ecff"><g transform="translate(82 198) scale(0.0260)">
-<use href="#m41" x="0"/><use href="#m72" x="882"/><use href="#m65" x="1275"/><use href="#m66" x="1843"/><use href="#m6c" x="2227"/><use href="#m65" x="2470"/><use href="#m78" x="3038"/><use href="#m67" x="3792"/><use href="#m61" x="4379"/><use href="#m6d" x="4938"/><use href="#m65" x="5783"/><use href="#m2e" x="6351"/><use href="#m54" x="6821"/><use href="#m68" x="7389"/><use href="#m65" x="7967"/><use href="#m62" x="8788"/><use href="#m61" x="9373"/><use href="#m6c" x="9932"/><use href="#m6c" x="10175"/><use href="#m6a" x="10671"/><use href="#m75" x="10939"/><use href="#m6d" x="11514"/><use href="#m70" x="12359"/><use href="#m73" x="12946"/><use href="#m61" x="13719"/><use href="#m66" x="14278"/><use href="#m74" x="14662"/><use href="#m65" x="15060"/><use href="#m72" x="15628"/></g></g>
+<use href="#m41" x="0"/><use href="#m74" x="882"/><use href="#m72" x="1280"/><use href="#m69" x="1673"/><use href="#m61" x="1926"/><use href="#m6c" x="2485"/><use href="#m6f" x="2981"/><use href="#m66" x="3558"/><use href="#m72" x="4195"/><use href="#m65" x="4588"/><use href="#m66" x="5156"/><use href="#m6c" x="5540"/><use href="#m65" x="5783"/><use href="#m78" x="6351"/><use href="#m65" x="6852"/><use href="#m73" x="7420"/><use href="#m2e" x="7940"/><use href="#m54" x="8410"/><use href="#m68" x="8978"/><use href="#m65" x="9556"/><use href="#m74" x="10377"/><use href="#m61" x="10775"/><use href="#m72" x="11334"/><use href="#m67" x="11727"/><use href="#m65" x="12314"/><use href="#m74" x="12882"/><use href="#m6a" x="13533"/><use href="#m75" x="13801"/><use href="#m6d" x="14376"/><use href="#m70" x="15221"/><use href="#m73" x="15808"/></g></g>
 <g fill="#5f8799"><g transform="translate(42.12 232) scale(0.0220)">
 <use href="#t32" x="0"/></g></g>
 <g fill="#a6ecff"><g transform="translate(82 232) scale(0.0260)">
-<use href="#m65" x="0"/><use href="#m76" x="568"/><use href="#m65" x="1059"/><use href="#m72" x="1627"/><use href="#m79" x="2020"/><use href="#m74" x="2850"/><use href="#m61" x="3248"/><use href="#m70" x="3807"/><use href="#m2c" x="4394"/><use href="#m61" x="4864"/><use href="#m6e" x="5423"/><use href="#m64" x="5999"/><use href="#m79" x="6839"/><use href="#m6f" x="7416"/><use href="#m75" x="7993"/><use href="#m77" x="8821"/><use href="#m69" x="9535"/><use href="#m6e" x="9788"/><use href="#m6f" x="10617"/><use href="#m6e" x="11194"/><use href="#m6c" x="11770"/><use href="#m79" x="12013"/><use href="#m77" x="12843"/><use href="#m68" x="13557"/><use href="#m65" x="14135"/><use href="#m6e" x="14703"/><use href="#m61" x="15532"/><use href="#m6c" x="16091"/><use href="#m6c" x="16334"/><use href="#m74" x="16830"/><use href="#m65" x="17228"/><use href="#m6e" x="17796"/></g></g>
+<use href="#m61" x="0"/><use href="#m66" x="559"/><use href="#m74" x="943"/><use href="#m65" x="1341"/><use href="#m72" x="1909"/><use href="#m65" x="2555"/><use href="#m76" x="3123"/><use href="#m65" x="3614"/><use href="#m72" x="4182"/><use href="#m79" x="4575"/><use href="#m74" x="5405"/><use href="#m61" x="5803"/><use href="#m70" x="6362"/><use href="#m2e" x="6949"/><use href="#m54" x="7419"/><use href="#m65" x="7987"/><use href="#m6e" x="8555"/><use href="#m68" x="9384"/><use href="#m69" x="9962"/><use href="#m74" x="10215"/><use href="#m73" x="10613"/><use href="#m6f" x="11386"/><use href="#m75" x="11963"/><use href="#m74" x="12538"/><use href="#m6f" x="13189"/><use href="#m66" x="13766"/><use href="#m74" x="14403"/><use href="#m65" x="14801"/><use href="#m6e" x="15369"/><use href="#m2c" x="15945"/><use href="#m6f" x="16415"/><use href="#m72" x="16992"/></g></g>
 <g fill="#5f8799"><g transform="translate(42.12 266) scale(0.0220)">
 <use href="#t33" x="0"/></g></g>
 <g fill="#a6ecff"><g transform="translate(82 266) scale(0.0260)">
-<use href="#m74" x="0"/><use href="#m61" x="398"/><use href="#m70" x="957"/><use href="#m73" x="1544"/><use href="#m68" x="2317"/><use href="#m69" x="2895"/><use href="#m74" x="3148"/><use href="#m2e" x="3546"/></g></g>
+<use href="#m74" x="0"/><use href="#m68" x="398"/><use href="#m65" x="976"/><use href="#m6d" x="1797"/><use href="#m69" x="2642"/><use href="#m73" x="2895"/><use href="#m73" x="3415"/><use href="#m69" x="3935"/><use href="#m6f" x="4188"/><use href="#m6e" x="4765"/><use href="#m66" x="5594"/><use href="#m61" x="5978"/><use href="#m69" x="6537"/><use href="#m6c" x="6790"/><use href="#m73" x="7033"/><use href="#m2e" x="7553"/></g></g>
 <path d="M41 318h7l-5 14h-7Z" fill="#ffb95e"/>
 <g fill="#ffb95e"><g transform="translate(54 333) scale(0.0210)">
 <use href="#t47" x="0"/><use href="#t41" x="540"/><use href="#t4d" x="1080"/><use href="#t45" x="1620"/></g></g>

@@ -24,11 +24,11 @@
 <path id="b4e" d="M65 -700L187 -700L499 -225L501 -225L501 -700L632 -700L632 0L510 0L198 -474L196 -474L196 0L65 0L65 -700Z"/>
 <path id="b52" d="M615 -232L615 0L479 0L479 -201L419 -268L201 -268L201 0L65 0L65 -700L504 -700L611 -592L611 -380L543 -311L615 -232ZM201 -380L442 -380L477 -415L477 -551L442 -586L201 -586L201 -380Z"/>
 <path id="b55" d="M65 -120L65 -700L201 -700L201 -167L252 -116L448 -116L499 -167L499 -700L635 -700L635 -120L515 0L185 0L65 -120Z"/>
-<path id="t2c" d="M240 0L240 -100L340 -100L340 0L278 140L200 140L240 0Z"/>
 <path id="t41" d="M173 -177L134 0L45 0L214 -700L329 -700L495 0L406 0L368 -177L173 -177ZM352 -252L270 -634L189 -252L352 -252Z"/>
 <path id="t44" d="M418 -36Q379 0 288 0L82 0L82 -700L276 -700Q366 -700 412 -663Q458 -627 458 -544L458 -158Q458 -72 418 -36ZM351 -605Q331 -625 298 -625L169 -625L169 -75L297 -75Q335 -75 353 -92Q371 -110 371 -148L371 -553Q371 -586 351 -605Z"/>
 <path id="t45" d="M437 -700L437 -627L190 -627L190 -398L412 -398L412 -325L190 -325L190 -73L437 -73L437 0L103 0L103 -700L437 -700Z"/>
 <path id="t47" d="M140 -42Q94 -85 94 -170L94 -530Q94 -615 140 -657Q187 -700 274 -700L415 -700L415 -624L264 -624Q227 -624 204 -602Q181 -580 181 -549L181 -151Q181 -120 204 -98Q227 -76 264 -76L362 -76L362 -293L275 -293L275 -368L445 -368L445 0L274 0Q187 0 140 -42Z"/>
+<path id="t48" d="M167 -322L167 0L80 0L80 -700L167 -700L167 -396L373 -396L373 -700L460 -700L460 0L373 0L373 -322L167 -322Z"/>
 <path id="t49" d="M226 -73L226 -627L136 -627L136 -700L403 -700L403 -627L313 -627L313 -73L403 -73L403 0L136 0L136 -73L226 -73Z"/>
 <path id="t4a" d="M363 -42Q317 0 230 0L125 0L125 -76L240 -76Q277 -76 300 -98Q323 -120 323 -151L323 -625L162 -625L162 -700L410 -700L410 -170Q410 -85 363 -42Z"/>
 <path id="t4c" d="M202 -700L202 -76L425 -76L425 0L115 0L115 -700L202 -700Z"/>
@@ -67,10 +67,10 @@
 <g fill="#7dffb8"><g transform="translate(352.8 333) scale(0.0240)">
 <use href="#t41" x="0"/><use href="#t53" x="540"/><use href="#t49" x="1080"/><use href="#t53" x="1620"/><use href="#t54" x="2160"/><use href="#t45" x="2700"/><use href="#t4e" x="3240"/><use href="#t44" x="4320"/><use href="#t49" x="4860"/><use href="#t47" x="5400"/><use href="#t49" x="5940"/><use href="#t54" x="6480"/><use href="#t41" x="7020"/><use href="#t4c" x="7560"/></g></g>
 <path d="M42 362L54 350H258V376L246 388H42Z" fill="#0a1c27" stroke="#4fd8ff" stroke-width="2"/>
-<g fill="#eafaff"><g transform="translate(66.84 376.26) scale(0.0220)">
-<use href="#t50" x="0"/><use href="#t45" x="540"/><use href="#t4e" x="1080"/><use href="#t45" x="1620"/><use href="#t4e" x="2160"/><use href="#t54" x="2700"/><use href="#t55" x="3240"/><use href="#t54" x="4320"/><use href="#t55" x="4860"/><use href="#t4a" x="5400"/><use href="#t55" x="5940"/><use href="#t41" x="6480"/><use href="#t4e" x="7020"/></g></g>
+<g fill="#eafaff"><g transform="translate(59.28 375.93) scale(0.0210)">
+<use href="#t4d" x="0"/><use href="#t45" x="540"/><use href="#t4e" x="1080"/><use href="#t47" x="1620"/><use href="#t41" x="2160"/><use href="#t4e" x="2700"/><use href="#t54" x="3240"/><use href="#t41" x="3780"/><use href="#t52" x="4320"/><use href="#t54" x="5400"/><use href="#t55" x="5940"/><use href="#t4a" x="6480"/><use href="#t55" x="7020"/><use href="#t41" x="7560"/><use href="#t4e" x="8100"/></g></g>
 <path d="M342 362L354 350H558V376L546 388H342Z" fill="#0a1c27" stroke="#7dffb8" stroke-width="2"/>
 <g fill="#eafaff"><g transform="translate(360.9 376.26) scale(0.0220)">
-<use href="#t45" x="0"/><use href="#t53" x="540"/><use href="#t45" x="1080"/><use href="#t4e" x="1620"/><use href="#t53" x="2160"/><use href="#t49" x="2700"/><use href="#t41" x="3240"/><use href="#t4c" x="3780"/><use href="#t2c" x="4320"/><use href="#t4d" x="5400"/><use href="#t41" x="5940"/><use href="#t47" x="6480"/><use href="#t49" x="7020"/><use href="#t53" x="7560"/></g></g>
+<use href="#t4d" x="0"/><use href="#t45" x="540"/><use href="#t4e" x="1080"/><use href="#t47" x="1620"/><use href="#t41" x="2160"/><use href="#t4e" x="2700"/><use href="#t54" x="3240"/><use href="#t41" x="3780"/><use href="#t52" x="4320"/><use href="#t48" x="5400"/><use href="#t41" x="5940"/><use href="#t53" x="6480"/><use href="#t49" x="7020"/><use href="#t4c" x="7560"/></g></g>
 <rect width="600" height="420" rx="14" fill="url(#scan)" opacity=".2"/>
 </svg>

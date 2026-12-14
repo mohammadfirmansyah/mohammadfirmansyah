@@ -1,8 +1,8 @@
 ### Systems online.
 
-I'm **{{.Name}}**, an expert developer. I publish apps for the **desktop**, manage **web apps** from the first idea to publication, and build **mobile apps**. At my side is **Claude AI**, my digital assistant: essential, and a little bit magical.
+I am **{{.Name}}**, expert developer. I publish apps for the **desktop**, lead **web apps** from the first goal to publication, and forge **mobile apps** for every screen. I deliver the goal. **Claude AI**, my digital assistant, essential and magical, carries it to the result: test, build, release and maintenance.
 
-My apps are made to last. They teach, they play like a game, and they feel like the future met the eighties. This page follows the same rules: a text editor that only knows maximum mode, to the beat of Crysis Maximum Edition. Finished work unlocks achievements, and every achievement brings a lesson.
+Everything here is built to last. Learning. Game. Futuristic. Retro. One text editor, one mode: maximum. The rhythm is Crysis Maximum Edition. Completed missions unlock achievements, and every achievement carries a lesson.
 
 {{.Status}}
 
@@ -10,7 +10,7 @@ My apps are made to last. They teach, they play like a game, and they feel like 
 
 {{.Band "medals" "ACHIEVEMENTS"}}
 
-**{{.Unlocked}} unlocked.** Each medal is earned with public work, counted again every day, and carries the lesson it taught me.
+**{{.Unlocked}} unlocked.** Every medal is earned with public work, verified every day, and carries one lesson.
 
 {{.Medals}}
 
@@ -22,89 +22,89 @@ My apps are made to last. They teach, they play like a game, and they feel like 
 {{if .Has "desktop"}}
 {{.Band "desktop" "DESKTOP"}}
 
-I publish apps that live on your own computer, together with their source code and a guide.
+Power that stays on your own machine, published with source code and a field manual.
 
 {{.Tiles "desktop"}}
 {{end}}{{if .Has "web"}}
 {{.Band "web" "WEB"}}
 
-I manage web apps from the first idea to the day they go live. Claude AI assists, and I decide what ships.
+I lead web apps from the first goal to the day of publication. Claude AI carries every goal to its result.
 
 {{.Tiles "web"}}
 {{end}}{{if .Has "mobile"}}
 {{.Band "mobile" "MOBILE"}}
 
-{{.Tools "mobile"}}. I have been building mobile apps since {{.Since "mobile"}}, and today Claude AI and I write the code side by side.
+{{.Tools "mobile"}}. In the field since {{.Since "mobile"}}. Today every goal I deliver becomes a result through Claude AI.
 
 {{.Tiles "mobile"}}
 {{end}}{{if .Has "other"}}
 {{.Band "other" "LAB"}}
 
-Tools, scripts and experiments that fit no other mode.
+Tools, scripts and experiments. Classified under no other mode.
 
 {{.Tiles "other"}}
 {{end}}
 {{.Band "learning" "LEARNING"}}
 
-People remember what they play, so I hide the lesson inside the app. These themes run through my work:
+What is played is never forgotten. The lesson lives inside the mission. These forces run through my work:
 
-{{with .Theme "learning"}}- **Learning.** The app teaches while you use it: {{.}}.
-{{end}}{{with .Theme "game"}}- **Game.** Levels, medals and one more try: {{.}}.
-{{end}}{{with .Theme "futuristic"}}- **Futuristic.** A screen that feels like a visor: {{.}}.
-{{end}}{{with .Theme "retro"}}- **Retro.** Classic tools that still do their job: {{.}}.
+{{with .Theme "learning"}}- **Learning.** The app teaches while it works: {{.}}.
+{{end}}{{with .Theme "game"}}- **Game.** Levels, medals, missions: {{.}}.
+{{end}}{{with .Theme "futuristic"}}- **Futuristic.** The screen becomes a visor: {{.}}.
+{{end}}{{with .Theme "retro"}}- **Retro.** Classic machines, still in service: {{.}}.
 {{end}}
 {{.Shots "learning" "game"}}
 
 #### Training mission
 
-Your turn to earn a medal. Five questions, 25 XP each: answer first, then open the card.
+Five questions. 25 XP each. Answer first. Then open the file.
 
 <details>
-<summary><b>1.</b> Your modem reports a SINR of 25 dB. Good or bad?</summary>
+<summary><b>1.</b> Your modem reports a SINR of 25 dB. Strong or weak?</summary>
 
-Very good. SINR says how far the signal rises above noise and interference. From 20 dB up, the connection can run at full speed. **+25 XP**
+Strong. SINR measures how far the signal stands above noise and interference. From 20 dB up, the link can run at full speed. **+25 XP**
 
 </details>
 
 <details>
-<summary><b>2.</b> You press Ctrl+Z three times, and your text editor takes back three changes, newest first. How does it know the order?</summary>
+<summary><b>2.</b> Ctrl+Z, three times. The text editor takes back three changes, newest first. How does it know the order?</summary>
 
-Every change goes onto a stack, one on top of the other. Undo takes the top one off first. **+25 XP**
-
-</details>
-
-<details>
-<summary><b>3.</b> You press a key once and get two letters. Why?</summary>
-
-The metal contact bounces for a few milliseconds, and the computer counts every touch. A debounce filter ignores a press that comes too soon after the last one. **+25 XP**
+Every change is placed on a stack, one on top of the other. Undo removes the top one first. **+25 XP**
 
 </details>
 
 <details>
-<summary><b>4.</b> How does a chat show "typing..." at the very moment it happens?</summary>
+<summary><b>3.</b> One press. Two letters. What happened inside the keyboard?</summary>
 
-With a WebSocket: a line that stays open in both directions. The server can speak first, without being asked. **+25 XP**
+The metal contact bounced for several milliseconds, and the computer counted every touch. A debounce filter rejects any press that follows too soon. **+25 XP**
 
 </details>
 
 <details>
-<summary><b>5.</b> One Flutter project. For how many platforms can it be built?</summary>
+<summary><b>4.</b> A chat shows "typing..." at the very moment it happens. Which technology makes that possible?</summary>
+
+A WebSocket: one line, open in both directions. The server speaks first, without being asked. **+25 XP**
+
+</details>
+
+<details>
+<summary><b>5.</b> One Flutter project. How many platforms can it reach?</summary>
 
 Six: Android, iOS, web, Windows, macOS and Linux. **+25 XP**
 
 </details>
 
-**Your medal:** 25 to 50 XP is bronze, 75 to 100 XP is silver, and 125 XP is maximum.
+**Your medal.** 25 to 50 XP: bronze. 75 to 100 XP: silver. 125 XP: maximum.
 
 {{.Band "magic" "MAGIC"}}
 
-**Claude AI is my digital assistant**, essential to the way I work, and it still feels like magic. I set the goal, make the rules and decide what ships. Claude AI writes code with me, tests it, and points out what I missed.
+**I deliver the goal. Claude AI carries it to the result.** It is my digital assistant, essential and magical. It turns the goal into code, runs the tests, completes the build, prepares the release and stands guard over maintenance.
 
 {{.Panels "duo" "steps"}}
 
 {{.Band "progress" "PROGRESS"}}
 
-Everything here is counted from my public repositories. The page looks at them every day and redraws itself when something has changed.
+Every number is counted from public repositories. The page scans them every day and redraws itself when the account moves forward.
 
 {{.Panels "player" "campaign"}}
 
@@ -128,13 +128,13 @@ Everything here is counted from my public repositories. The page looks at them e
 
 {{.Goals}}
 
-The code that draws this page is in the [hud](hud) folder.
+The engine that draws this page is in the [hud](hud) folder.
 
 </details>
 
 ### Free for everyone
 
-I share these projects voluntarily and free of charge, in public and as open source. Use them, learn from them, build on them. The licence of each one is in the list above. If a project helps you, leave it a star, so that others find it too.
+These projects are given voluntarily: free of charge, public and open source. Use them. Learn from them. Build on them. The licence of each one is in the list above. When a project serves you, mark it with a star, and others will find it.
 
 {{.Share}}
 
@@ -147,4 +147,4 @@ I share these projects voluntarily and free of charge, in public and as open sou
 
 </details>
 
-<sub>A fan's tribute to the beat of Crysis Maximum Edition. Every picture on this page is original and drawn by [code in this repository](hud), apart from the screenshots of my own apps. Not connected with Crytek, Electronic Arts or Anthropic. Lettering: Chakra Petch and Share Tech Mono, SIL Open Font License. Last scan: {{.Month}}.</sub>
+<sub>An independent tribute to the rhythm of Crysis Maximum Edition. Every picture on this page is original and drawn by [the engine in this repository](hud), apart from the screenshots of my own apps. Not connected with Crytek, Electronic Arts or Anthropic. Lettering: Chakra Petch and Share Tech Mono, SIL Open Font License. Last scan: {{.Month}}.</sub>
